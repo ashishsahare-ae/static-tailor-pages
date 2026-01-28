@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tailor's Pro Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <title>Wallet</title>
+    <style>
+        /* PIE SHAPE CLIP FIX  */
+        .clip-\[rect\(0\,40px\,80px\,0\)\] {
+            clip: rect(0, 40px, 80px, 0);
+        }
+    </style>
+</head>
+
+<body class="flex flex-col md:flex-row relative font-[Lato] min-h-screen">
+    <!-- Overlay -->
+    <div id="overlay" class="fixed inset-0 bg-opacity-50 hidden z-40 md:hidden"></div>
+
+    <!-- Sidebar -->
+    <div id="sidebar"
+        class="bg-[#55A7DA] w-64 min-h-screen p-5 text-[#FFFFFF] fixed md:relative md:translate-x-0 -translate-x-full transition-transform duration-300 ease-in-out z-50 flex-shrink-0">
+        <div class="flex items-center justify-center mb-10 mt-10">
+            <img src="images/logo-main.png" class="w-full max-w-[130px] object-contain" alt="Logo" />
+        </div>
+
+        <nav class="space-y-2 pt-5">
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-3 font-semibold">
+                <span class="absolute left-0 top-0 h-full w-1 bg-white"></span>
+                <i data-feather="grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <!-- Orders -->
+            <div class="relative">
+                <button onclick="toggleDropdown('ordersDropdown','ordersChevron')"
+                    class="pl-5 flex items-center space-x-2 p-3 w-full text-left text-[#FFFFFF]/60 hover:text-[#FFFFFF] relative group">
+                    <span
+                        class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                    <i data-feather="shopping-cart"></i>
+                    <span>All Orders</span>
+                    <i class="fa fa-caret-down ml-auto transition-transform" id="ordersChevron"></i>
+                </button>
+                <div id="ordersDropdown" class="ml-8 mt-1 hidden space-y-1">
+                    <a href="#" class="block px-2 py-1 text-[18px] text-[#FFFFFF]/60 hover:text-[#FFFFFF]">Pending
+                        Orders</a>
+                    <a href="#" class="block px-2 py-1 text-[18px] text-[#FFFFFF]/60 hover:text-[#FFFFFF]">Completed
+                        Orders</a>
+                    <a href="#" class="block px-2 py-1 text-[18px] text-[#FFFFFF]/60 hover:text-[#FFFFFF]">Cancelled
+                        Orders</a>
+                </div>
+            </div>
+
+            <!-- Gallery -->
+            <div class="relative">
+                <button onclick="toggleDropdown('galleryDropdown','galleryChevron')"
+                    class="pl-5 flex items-center space-x-2 p-3 w-full text-left text-[#FFFFFF]/60 hover:text-[#FFFFFF] relative group">
+                    <span
+                        class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                    <i data-feather="image"></i>
+                    <span>My Gallery</span>
+                    <i class="fa fa-caret-down ml-auto transition-transform" id="galleryChevron"></i>
+                </button>
+                <div id="galleryDropdown" class="ml-8 mt-1 hidden space-y-1">
+                    <a href="#" class="block px-2 py-1 text-[18px] text-[#FFFFFF]/60 hover:text-[#FFFFFF]">Photos</a>
+                    <a href="#" class="block px-2 py-1 text-[18px] text-[#FFFFFF]/60 hover:text-[#FFFFFF]">Videos</a>
+                    <a href="#" class="block px-2 py-1 text-[18px] text-[#FFFFFF]/60 hover:text-[#FFFFFF]">Documents</a>
+                </div>
+            </div>
+
+            <!-- Other Links -->
+            <a href="#"
+                class="pl-5 flex items-center space-x-3 relative p-3 text-[#FFFFFF]/60 hover:text-[#FFFFFF] group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i data-feather="users"></i>
+                <span>My Workers</span>
+            </a>
+            <a href="#"
+                class="pl-5 flex items-center space-x-3 relative p-3 text-[#FFFFFF]/60 hover:text-[#FFFFFF] group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i class="fa-solid fa-wallet text-[20px]"></i>
+                <span>My Wallet</span>
+            </a>
+            <a href="#"
+                class="pl-5 flex items-center space-x-3 relative p-3 text-[#FFFFFF]/60 hover:text-[#FFFFFF] group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i data-feather="home"></i>
+                <span>Stores</span>
+            </a>
+            <a href="#"
+                class="pl-5 flex items-center space-x-3 relative p-3 text-[#FFFFFF]/60 hover:text-[#FFFFFF] group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i data-feather="settings"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 ml-0 p-4 sm:p-6 bg-white transition-all duration-300 ease-in-out overflow-hidden">
+        <!-- Header -->
+        <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+            <div class="flex items-center space-x-3">
+                <button id="menuBtn"
+                    class="md:hidden p-2 bg-[#55A7DA] text-[#FFFFFF] rounded-lg focus:ring focoutline-none">
+                    <i data-feather="menu"></i>
+                </button>
+                <div class="flex items-center gap-3 sm:gap-6">
+                    <img src="images/tailor.png" alt="Tailor" class="w-12 h-12 sm:w-auto object-contain" />
+                    <h1 class="text-[16px] sm:text-[18px] font-400 font-['InriaSerif']">The Tailor Shop</h1>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 sm:gap-3 lg:justify-end justify-start">
+                <button
+                    class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-gray-100 rounded-lg  hover:bg-[#55A7DA] hover:text-[#FFFFFF] transition duration-200">
+                    <i data-feather="file-text" class="w-5 h-5"></i><span>Create Order</span>
+                </button>
+                <button
+                    class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-gray-100 rounded-lg  hover:bg-[#55A7DA] hover:text-[#FFFFFF] transition duration-200">
+                    <i data-feather="user-plus" class="w-5 h-5"></i><span>Create Customer</span>
+                </button>
+                <button
+                    class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-gray-100 rounded-lg  hover:bg-[#55A7DA] hover:text-[#FFFFFF] transition duration-200">
+                    <i data-feather="shopping-bag" class="w-5 h-5"></i><span>Add New Store</span>
+                </button>
+                <button
+                    class="p-3 bg-[#55A7DA] text-[#FFFFFF] rounded-lg hover:bg-gray-600 shadow-sm transition duration-200">
+                    <i data-feather="log-out" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Container -->
+        <div class="max-w-6xl mx-auto lg:p-5 p-0 font-['Lato']">
+
+            <h2 class="text-center text-xl font-medium mb-6">My Wallet</h2>
+
+            <!-- Balance + Button -->
+            <div class="flex justify-between items-center">
+                <p class="text-lg font-medium">
+                    Current Balance: <span id="balance" class="font-semibold">₹350.00</span>
+                </p>
+                <button id="addBalanceBtn"
+                    class="flex items-center font-semibold gap-2 bg-[#55A7DA] text-white px-2 py-2 rounded-md transition">
+                    <i class="fa-regular fa-window-maximize text-white text-2xl"></i> + Add Balance
+                </button>
+            </div>
+
+            <hr class="my-6">
+
+            <!-- Info Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <!-- CARD 1 -->
+                <div class="bg-white shadow-md rounded-md p-5 flex gap-4 items-center">
+                    <!-- PIE -->
+                    <div class="w-20 h-20 rounded-full bg-gray-100 relative">
+                        <div class="absolute inset-0 rounded-full clip-[rect(0,40px,80px,0)] bg-[#56A9D7]"></div>
+                    </div>
+
+                    <div class="flex flex-col">
+                        <span class="text-[16px] font-semibold text-gray-700">This Months Deductions</span>
+                        <div class="flex items-center gap-2 mt-1">
+                            <span class="text-red-500 text-lg font-bold">₹350.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2 -->
+                <div class="bg-white shadow-md rounded-md p-5 flex gap-4 items-center">
+                    <!-- PIE -->
+                    <div class="w-20 h-20 rounded-full bg-gray-100 relative">
+                        <div class="absolute inset-0 rounded-full clip-[rect(0,40px,80px,0)] bg-[#56A9D7]"
+                            style="transform: rotate(35deg);"></div>
+                    </div>
+
+                    <div class="flex flex-col">
+                        <span class="text-[16px] font-semibold text-gray-700">Avg. Deduction per order</span>
+                        <div class="flex items-center gap-2 mt-1">
+                            <span class="text-green-600 text-lg font-bold">₹8.5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 3 -->
+                <div class="bg-white shadow-md rounded-md p-5 flex gap-4 items-center">
+                    <!-- PIE -->
+                    <div class="w-20 h-20 rounded-full bg-gray-100 relative">
+                        <div class="absolute inset-0 rounded-full clip-[rect(0,40px,80px,0)] bg-[#56A9D7]"
+                            style="transform: rotate(90deg);"></div>
+                    </div>
+
+                    <div class="flex flex-col">
+                        <span class="text-[16px] font-semibold text-gray-700">Highest Deductions</span>
+                        <div class="flex items-center gap-2 mt-1">
+                            <span class="text-[#56A9D7] text-lg font-bold">₹80.00</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Transactions Header -->
+            <div class="flex justify-between items-center mb-2 mt-8">
+                <p class="font-medium">Transaction ⓘ</p>
+
+                <div class="flex gap-5">
+                    <select id="filterType" class="shadow-md py-1.5 px-3 text-[16px] rounded-md">
+                        <option value="all">All</option>
+                        <option value="debit">Debit</option>
+                        <option value="credit">Credit</option>
+                    </select>
+
+                    <select id="filterShop" class="shadow-md py-1.5 px-3 text-[16px] rounded-md">
+                        <option value="The Tailor Shop">The Tailor Shop</option>
+                    </select>
+                </div>
+            </div>
+
+            <p class="text-sm text-gray-500 mb-4">
+                Service charges start only after you complete <span class="font-semibold">₹50,000</span> in total
+                orders.
+                Beyond this limit, <span class="font-semibold text-red-600">0.25%</span> will be deducted per order.
+            </p>
+
+            <!-- Transactions -->
+            <div id="transactionList" class="space-y-5"></div>
+        </div>
+
+
+
+        <script>
+            // ===== CHARTS =====
+            const chartOptions = (color) => ({
+                series: [70],
+                chart: { type: "radialBar", height: 140 },
+                plotOptions: {
+                    radialBar: { hollow: { size: "45%" }, dataLabels: { show: false } }
+                },
+                colors: [color]
+            });
+
+            new ApexCharts(document.querySelector("#chart1"), chartOptions("#e63946")).render();
+            new ApexCharts(document.querySelector("#chart2"), chartOptions("#2ecc71")).render();
+            new ApexCharts(document.querySelector("#chart3"), chartOptions("#3498db")).render();
+
+            // ===== TRANSACTIONS DATABASE =====
+            const transactions = [
+                { id: "09445DT123", shop: "The Tailor Shop", amount: -30, date: "01 Oct, 11:45 AM" },
+                { id: "09445DT123", shop: "The Tailor Shop", amount: -30, date: "01 Oct, 11:45 AM" },
+                { id: "09445DT123", shop: "The Tailor Shop", amount: -30, date: "01 Oct, 11:45 AM" },
+                { id: "09445DT123", shop: "The Tailor Shop", amount: -30, date: "01 Oct, 11:45 AM" },
+            ];
+
+            function renderTransactions() {
+                const type = document.getElementById("filterType").value;
+                const shop = document.getElementById("filterShop").value;
+
+                const filtered = transactions.filter(t =>
+                    (type === "all" || (type === "debit" && t.amount < 0) || (type === "credit" && t.amount > 0)) &&
+                    t.shop === shop
+                );
+
+                document.getElementById("transactionList").innerHTML =
+                    filtered.map(t => `
+        <div class="grid grid-cols-4 px-4 py-3 bg-white shadow-sm rounded-md text-[16px]">
+          <p class="font-medium">Order ID:${t.id}</p>
+          <p>${t.shop}</p>
+          <p class="${t.amount < 0 ? 'text-red-600' : 'text-green-600'} font-bold">
+            ₹${Math.abs(t.amount).toFixed(2)}
+          </p>
+          <p class="text-right">${t.date}</p>
+        </div>
+      `).join("");
+            }
+            renderTransactions();
+
+            document.getElementById("filterType").addEventListener("change", renderTransactions);
+            document.getElementById("filterShop").addEventListener("change", renderTransactions);
+
+            // ===== ADD BALANCE BUTTON =====
+            let balance = 350;
+            document.getElementById("addBalanceBtn").onclick = () => {
+                balance += 100;
+                document.getElementById("balance").innerText = "₹" + balance.toFixed(2);
+            };
+        </script>
+        <script>
+            feather.replace();
+            const menuBtn = document.getElementById('menuBtn');
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+
+            menuBtn.addEventListener('click', () => {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            });
+
+            overlay.addEventListener('click', () => {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            });
+
+            function toggleDropdown(id, chevronId) {
+                const dropdown = document.getElementById(id);
+                const chevron = document.getElementById(chevronId);
+                dropdown.classList.toggle('hidden');
+                chevron.classList.toggle('rotate-180');
+            }
+        </script>
+        <script>
+            /* Company Select */
+            function toggleCompanyDropdown() {
+                document.getElementById("companyDropdown").classList.toggle("hidden");
+            }
+            function selectCompany(name) {
+                document.getElementById("selectedCompany").innerText = name;
+                document.getElementById("companyDropdown").classList.add("hidden");
+            }
+
+            /* Close dropdown if click outside */
+            document.addEventListener("click", function (e) {
+                const dropdown = document.getElementById("companyDropdown");
+                if (!e.target.closest("#companyDropdown") && !e.target.closest("button")) {
+                    dropdown.classList.add("hidden");
+                }
+            });
+        </script>
+
+    </div>
+</body>
+
+</html>

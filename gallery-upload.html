@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tailor's Pro Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body class="flex flex-col md:flex-row relative font-[Lato] min-h-screen">
+    <!-- Overlay -->
+    <div id="overlay" class="fixed inset-0 bg-opacity-50 hidden z-40 md:hidden"></div>
+
+    <!-- Sidebar -->
+    <div id="sidebar"
+        class="bg-[#55A7DA] w-64 min-h-screen p-5 text-[#FFFFFF] fixed md:relative md:translate-x-0 -translate-x-full transition-transform duration-300 ease-in-out z-50 flex-shrink-0">
+        <div class="flex items-center justify-center mb-10 mt-10">
+            <img src="images/logo-main.png" class="w-full max-w-[130px] object-contain" alt="Logo" />
+        </div>
+
+        <nav class="space-y-2 pt-5">
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-3 font-semibold">
+                <span class="absolute left-0 top-0 h-full w-1 bg-white"></span>
+                <i data-feather="grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <!-- Orders -->
+            <div class="relative">
+                <button onclick="toggleDropdown('ordersDropdown','ordersChevron')"
+                    class="pl-5 flex items-center space-x-2 p-3 w-full text-left text-[#FFFFFF]/60 hover:text-[#FFFFFF] relative group">
+                    <span
+                        class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                    <i data-feather="shopping-cart"></i>
+                    <span>All Orders</span>
+                    <i class="fa fa-caret-down ml-auto transition-transform" id="ordersChevron"></i>
+                </button>
+                <div id="ordersDropdown" class="ml-8 mt-1 hidden space-y-1">
+                    <a href="#" class="block px-2 py-1 text-[18px] text-[#FFFFFF]/60 hover:text-[#FFFFFF]">Pending
+                        Orders</a>
+                    <a href="#" class="block px-2 py-1 text-[18px] text-[#FFFFFF]/60 hover:text-[#FFFFFF]">Completed
+                        Orders</a>
+                    <a href="#" class="block px-2 py-1 text-[18px] text-[#FFFFFF]/60 hover:text-[#FFFFFF]">Cancelled
+                        Orders</a>
+                </div>
+            </div>
+
+            <!-- Gallery -->
+            <div class="relative">
+                <button onclick="toggleDropdown('galleryDropdown','galleryChevron')"
+                    class="pl-5 flex items-center space-x-2 p-3 w-full text-left text-[#FFFFFF]/60 hover:text-[#FFFFFF] relative group">
+                    <span
+                        class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                    <i data-feather="image"></i>
+                    <span>My Gallery</span>
+                    <i class="fa fa-caret-down ml-auto transition-transform" id="galleryChevron"></i>
+                </button>
+                <div id="galleryDropdown" class="ml-8 mt-1 hidden space-y-1">
+                    <a href="#" class="block px-2 py-1 text-[18px] text-[#FFFFFF]/60 hover:text-[#FFFFFF]">Photos</a>
+                    <a href="#" class="block px-2 py-1 text-[18px] text-[#FFFFFF]/60 hover:text-[#FFFFFF]">Videos</a>
+                    <a href="#" class="block px-2 py-1 text-[18px] text-[#FFFFFF]/60 hover:text-[#FFFFFF]">Documents</a>
+                </div>
+            </div>
+
+            <!-- Other Links -->
+            <a href="#"
+                class="pl-5 flex items-center space-x-3 relative p-3 text-[#FFFFFF]/60 hover:text-[#FFFFFF] group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i data-feather="users"></i>
+                <span>My Workers</span>
+            </a>
+            <a href="#"
+                class="pl-5 flex items-center space-x-3 relative p-3 text-[#FFFFFF]/60 hover:text-[#FFFFFF] group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i class="fa-solid fa-wallet text-[20px]"></i>
+                <span>My Wallet</span>
+            </a>
+            <a href="#"
+                class="pl-5 flex items-center space-x-3 relative p-3 text-[#FFFFFF]/60 hover:text-[#FFFFFF] group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i data-feather="home"></i>
+                <span>Stores</span>
+            </a>
+            <a href="#"
+                class="pl-5 flex items-center space-x-3 relative p-3 text-[#FFFFFF]/60 hover:text-[#FFFFFF] group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i data-feather="settings"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 ml-0 p-4 sm:p-6 bg-white transition-all duration-300 ease-in-out overflow-hidden">
+        <!-- Header -->
+        <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+            <div class="flex items-center space-x-3">
+                <button id="menuBtn"
+                    class="md:hidden p-2 bg-[#55A7DA] text-[#FFFFFF] rounded-lg focus:ring focoutline-none">
+                    <i data-feather="menu"></i>
+                </button>
+                <div class="flex items-center gap-3 sm:gap-6">
+                    <img src="images/tailor.png" alt="Tailor" class="w-12 h-12 sm:w-auto object-contain" />
+                    <h1 class="text-[16px] sm:text-[18px] font-400 font-['InriaSerif']">The Tailor Shop</h1>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 sm:gap-3 lg:justify-end justify-start">
+                <button
+                    class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-gray-100 rounded-lg  hover:bg-[#55A7DA] hover:text-[#FFFFFF] transition duration-200">
+                    <i data-feather="file-text" class="w-5 h-5"></i><span>Create Order</span>
+                </button>
+                <button
+                    class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-gray-100 rounded-lg  hover:bg-[#55A7DA] hover:text-[#FFFFFF] transition duration-200">
+                    <i data-feather="user-plus" class="w-5 h-5"></i><span>Create Customer</span>
+                </button>
+                <button
+                    class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-gray-100 rounded-lg  hover:bg-[#55A7DA] hover:text-[#FFFFFF] transition duration-200">
+                    <i data-feather="shopping-bag" class="w-5 h-5"></i><span>Add New Store</span>
+                </button>
+                <button
+                    class="p-3 bg-[#55A7DA] text-[#FFFFFF] rounded-lg hover:bg-gray-600 shadow-sm transition duration-200">
+                    <i data-feather="log-out" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Container -->
+        <div class="max-w-6xl mx-auto lg:p-5 p-0 font-['Lato']">
+            <!-- Top Section -->
+            <div class="w-full flex flex-wrap justify-between items-center mt-4 lg:mb-10 mb-5">
+                <!-- Company Dropdown -->
+                <div class="relative">
+                    <button onclick="toggleCompanyDropdown()"
+                        class="px-4 py-2 bg-[#55A7DA] text-[#FFFFFF] rounded shadow text-[16px] flex items-center gap-2">
+                        <span id="selectedCompany">The Tailors Co.</span> <i class="fa-solid fa-caret-down"></i>
+                    </button>
+
+                    <!-- Dropdown List -->
+                    <div id="companyDropdown"
+                        class="absolute left-0 mt-1 bg-white shadow-lg rounded hidden text-[#383838] z-30">
+                        <button onclick="selectCompany('The Tailors Co.')"
+                            class="w-full text-left px-4 py-2 hover:bg-gray-100">The Tailors Co.</button>
+                        <button onclick="selectCompany('Fashion Hub')"
+                            class="w-full text-left px-4 py-2 hover:bg-gray-100">Fashion Hub</button>
+                        <button onclick="selectCompany('Royal Stitchers')"
+                            class="w-full text-left px-4 py-2 hover:bg-gray-100">Royal Stitchers</button>
+                    </div>
+                </div>
+                <h2 class="text-[18px] font-medium font-['InriaSerif']">Create Gallery</h2>
+            </div>
+
+
+            <!-- Tabs -->
+            <div class="flex justify-center gap-16 border-b border-gray-200 mt-4">
+                <button id="menTab" onclick="showTab('men')"
+                    class="pb-3 font-medium text-[#191919] border-b-4 border-[#55A7DA]">
+                    Men's
+                </button>
+                <button id="womenTab" onclick="showTab('women')" class="pb-3 font-medium text-gray-500">
+                    Women's
+                </button>
+            </div>
+
+
+            <div id="menContent" class="w-full mt-10">
+                <div class="flex flex-wrap gap-6 max-w-6xl mx-auto">
+                    <!-- Upload Box -->
+                    <div
+                        class="w-full h-[300px] border-2 border-dashed border-gray-400 rounded-lg bg-white flex flex-col justify-center items-center text-center gap-3">
+                        <p class="text-[#3F3E3E] text-[16px]">Drag & Drop photos or videos</p>
+                        <span class="text-[#3F3E3E] text-[16px]">or</span>
+
+                        <label for="fileUpload"
+                            class="cursor-pointer px-4 py-2 bg-[#55A7DA] text-white rounded-md hover:bg-[#55A7DA] transition">
+                            + Upload Files
+                        </label>
+                        <input id="fileUpload" type="file" multiple class="hidden">
+                    </div>
+
+                    <div class="mt-6 w-full">
+
+                        <!-- TOP NAV (Breadcrumb + Buttons) -->
+                        <div class="flex justify-between items-center mb-8">
+
+                            <!-- Breadcrumb -->
+                            <div class="text-[18px] font-medium text-[#383838]">
+                                Men’s <span class="text-gray-400"><i class="fa-solid fa-angle-right"></i></span> Shirt
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="flex gap-3 items-center">
+                                <button id="openSubFolderBtn"
+                                    class="px-4 py-2 border border-[#6D6D6D] rounded-full text-gray-600 hover:bg-gray-100">
+                                    + Add Sub Folder
+                                </button>
+
+                                <button
+                                    class="px-4 py-2 border border-[#6D6D6D] rounded-full text-gray-600 hover:bg-gray-100">
+                                    + Add media in this folder
+                                </button>
+                                <button
+                                    class="px-6 py-2 bg-[#55A7DA] text-white rounded-full hover:bg-[#3c8cbe] shadow">
+                                    + Create Folder
+                                </button>
+                                <button class="px-2.5 py-1.5 bg-[#E20202] text-white rounded-lg hover:bg-[#E20202]">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- GALLERY GRID -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                            <!-- Image Card 1 -->
+                            <div class="overflow-hidden">
+                                <img src="images/g2.png" class="w-full h-[260px] object-cover" />
+                            </div>
+
+                            <!-- Image Card 2 -->
+                            <div class="overflow-hidden">
+                                <img src="images/g3.png" class="w-full h-[260px] object-cover" />
+                            </div>
+
+                            <!-- Image Card 3 -->
+                            <div class="overflow-hidden">
+                                <img src="images/g4.png" class="w-full h-[260px] object-cover" />
+                            </div>
+
+                            <!-- Image Card 4 -->
+                            <div class="overflow-hidden">
+                                <img src="images/g5.png" class="w-full h-[260px] object-cover" />
+                            </div>
+
+                            <!-- Image Card 5 -->
+                            <div class="overflow-hidden">
+                                <img src="images/g6.png" class="w-full h-[260px] object-cover" />
+                            </div>
+
+                            <!-- ADD PHOTOS CARD (always last) -->
+                            <div
+                                class="rounded-lg flex flex-col items-center justify-center cursor-pointer bg-white shadow-md min-h-[260px]">
+                                <div class="text-3xl text-gray-600 font-medium">+</div>
+                                <p class="text-[15px] text-gray-500 mt-2">Add photos/videos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex gap-6 flex-wrap mt-10">
+
+                    <!-- Folder Card -->
+                    <div
+                        class="w-full max-w-[200px] h-40 bg-white shadow-md rounded-lg p-4 text-center cursor-pointer hover:shadow-lg transition">
+                        <p class="text-[14px] text-end
+                        mb-4 text-gray-500 mb-1">14 Photos 1 Video</p>
+                        <div
+                            class="w-12 h-12 mx-auto flex items-center justify-center bg-[#FAFAFA] rounded-full shadow-sm">
+                            <i class="fa-solid fa-folder text-[25px] text-[#55A7DA]"></i>
+                        </div>
+                        <p class="mt-3 font-medium text-[#383838] text-sm">Formal Shirts</p>
+                    </div>
+
+                    <!-- Folder Card -->
+                    <div
+                        class="w-full max-w-[200px] h-40 bg-white shadow-md rounded-lg p-4 text-center cursor-pointer hover:shadow-lg transition">
+                        <p class="text-[14px] text-end
+                        mb-4 text-gray-500 mb-1">14 Photos 1 Video</p>
+                        <div
+                            class="w-12 h-12 mx-auto flex items-center justify-center bg-[#FAFAFA] rounded-full shadow-sm">
+                            <i class="fa-solid fa-folder text-[25px] text-[#55A7DA]"></i>
+                        </div>
+                        <p class="mt-3 font-medium text-[#383838] text-sm">Casual Shirts</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-center">
+                <button class="mt-10 bg-[#55A7DA] text-white px-7 py-2 rounded-full text-[16px] shadow">
+                    Save & Continue
+                </button>
+            </div>
+            <!-- TAB CONTENT: WOMEN -->
+            <div id="womenContent" class="w-full  flex flex-col items-center mt-10 hidden">
+
+                <!-- Replace this image -->
+                <img src="images/g1.png" alt="" class="w-full max-w-[300px] h-auto mb-10" />
+
+                <button class="mt-8 bg-[#55A7DA] text-white px-5 py-2 rounded-full text-[16px] shadow">
+                    + Create New Folder
+                </button>
+
+                <p class="text-center text-gray-500 text-[16px] mt-6">
+                    Organize your work easily by creating folders for different <br />
+                    categories in your gallery
+                </p>
+
+                <button class="mt-6 bg-gray-300 text-white px-6 py-2 rounded-full text-[16px] cursor-not-allowed">
+                    Save & Continue
+                </button>
+            </div>
+        </div>
+        <!-- SUB FOLDER MODAL -->
+        <div id="subFolderModal"
+            class="fixed inset-0 bg-[#00000026] bg-opacity-40 hidden items-center justify-center z-50">
+
+            <div class="bg-white rounded-sm shadow-xl w-full max-w-sm p-6">
+                <h2 class="text-center text-[17px] font-[500] mb-6 text-[#3F3E3E]">Create Sub Folder</h2>
+
+                <!-- Sub Folder Name -->
+                <label class="block text-[#383838] mb-1 text-[16px]">Sub-Folder Name</label>
+                <input type="text" id="subFolderName"
+                    class="w-full shadow-md rounded-md px-3 py-2 text-gray-600 mb-5 outline-none"
+                    placeholder="Type here..." />
+
+                <!-- Parent Folder -->
+                <p class="text-gray-600 text-[16px] mb-4">Parent-Folder: <span class="font-medium">(Shirts)</span></p>
+
+                <!-- Upload Box -->
+                <label
+                    class="w-full h-[140px] rounded-lg flex flex-col justify-center items-center cursor-pointer shadow-md bg-[#FCFCFC] hover:border-gray-400">
+                    <img src="images/gallery.png"
+                        class="mb-5 bg-[#F1F1F1] text-[#000000] p-2 !w-[47px] !h-[45px] rounded-full shadow-xl">
+                    <p class="text-[#55A7DA] text-[15px] font-medium mt-1">Add photos or video</p>
+                    <input type="file" class="hidden" />
+                </label>
+
+                <!-- Buttons -->
+                <div class="flex justify-between mt-8 font-['InriaSerif']">
+                    <button id="cancelSubFolderBtn"
+                        class="px-8 py-2 border border-black rounded-md text-[#383838] hover:bg-gray-100">
+                        Cancel
+                    </button>
+                    <button class="px-8 py-2 bg-[#55A7DA] text-white rounded-md hover:bg-[#3d8cc1] shadow">
+                        Create
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <script>
+            const openSubFolderBtn = document.getElementById("openSubFolderBtn");
+            const subFolderModal = document.getElementById("subFolderModal");
+            const cancelSubFolderBtn = document.getElementById("cancelSubFolderBtn");
+
+            // Open modal
+            openSubFolderBtn.addEventListener("click", () => {
+                subFolderModal.classList.remove("hidden");
+                subFolderModal.classList.add("flex");
+            });
+
+            // Close modal by Cancel button
+            cancelSubFolderBtn.addEventListener("click", () => {
+                subFolderModal.classList.add("hidden");
+                subFolderModal.classList.remove("flex");
+            });
+
+            // Close when clicking outside modal box
+            subFolderModal.addEventListener("click", (e) => {
+                if (e.target === subFolderModal) {
+                    subFolderModal.classList.add("hidden");
+                    subFolderModal.classList.remove("flex");
+                }
+            });
+        </script>
+
+
+        <script>
+            const uploadBox = document.getElementById("uploadBox");
+            const fileInput = document.getElementById("fileInput");
+            const addMoreInput = document.getElementById("addMoreInput");
+            const uploadText = document.getElementById("uploadText");
+            const previewContainer = document.getElementById("previewContainer");
+            const addMoreBtn = document.getElementById("addMoreBtn");
+
+            let selectedFiles = [];
+            /* Open browse when clicking box */
+            uploadBox.addEventListener("click", () => fileInput.click());
+
+            fileInput.addEventListener("change", () => handleFiles(fileInput.files));
+            addMoreInput.addEventListener("change", () => handleFiles(addMoreInput.files));
+
+            function handleFiles(files) {
+                uploadText.classList.add("hidden");
+                previewContainer.classList.remove("hidden");
+                addMoreBtn.classList.remove("hidden");
+
+                for (let file of files) {
+                    selectedFiles.push(file);
+                    const reader = new FileReader();
+
+                    reader.onload = function (e) {
+                        const previewItem = document.createElement("div");
+                        previewItem.classList = "relative w-32 h-32 rounded overflow-hidden shadow-sm";
+
+                        const removeBtn = document.createElement("button");
+                        removeBtn.innerHTML = "✕";
+                        removeBtn.classList = "absolute top-1 right-1 bg-[#A6A6A6] text-white rounded-full w-6 h-6 flex items-center justify-center text-xs cursor-pointer";
+                        removeBtn.onclick = () => previewItem.remove();
+
+                        const img = document.createElement("img");
+                        img.src = e.target.result;
+                        img.classList = "w-full h-full object-cover";
+
+                        previewItem.appendChild(img);
+                        previewItem.appendChild(removeBtn);
+                        previewContainer.appendChild(previewItem);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            }
+
+            /* Drag & drop */
+            uploadBox.addEventListener("dragover", (e) => {
+                e.preventDefault();
+                uploadBox.classList.add("bg-gray-100");
+            });
+
+            uploadBox.addEventListener("dragleave", () => {
+                uploadBox.classList.remove("bg-gray-100");
+            });
+
+            uploadBox.addEventListener("drop", (e) => {
+                e.preventDefault();
+                uploadBox.classList.remove("bg-gray-100");
+                handleFiles(e.dataTransfer.files);
+            });
+        </script>
+        <!-- JS for tabs -->
+        <script>
+            function showTab(tab) {
+                const menTab = document.getElementById("menTab");
+                const womenTab = document.getElementById("womenTab");
+                const menContent = document.getElementById("menContent");
+                const womenContent = document.getElementById("womenContent");
+
+                if (tab === "men") {
+                    menTab.classList.add("border-b-4", "border-[#55A7DA]", "text-[#191919]");
+                    womenTab.classList.remove("border-b-4", "border-[#55A7DA]");
+                    womenTab.classList.add("text-gray-500");
+
+                    menContent.classList.remove("hidden");
+                    womenContent.classList.add("hidden");
+                } else {
+                    womenTab.classList.add("border-b-4", "border-[#55A7DA]", "text-[#191919]");
+                    menTab.classList.remove("border-b-4", "border-[#55A7DA]");
+                    menTab.classList.add("text-gray-500");
+
+                    womenContent.classList.remove("hidden");
+                    menContent.classList.add("hidden");
+                }
+            }
+            const imgUpload = document.getElementById("imgUpload");
+            const galleryPreview = document.getElementById("galleryPreview");
+
+            imgUpload.addEventListener("change", function () {
+                [...this.files].forEach((file) => {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        const card = document.createElement("div");
+                        card.className = "min-w-[180px] min-h-[200px] bg-white shadow-md rounded overflow-hidden relative";
+
+                        card.innerHTML = `
+                <img src="${e.target.result}" class="w-full h-full object-cover">
+                <button class="absolute top-2 right-2 bg-red-500 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs removeImg">×</button>
+            `;
+
+                        galleryPreview.appendChild(card);
+
+                        card.querySelector(".removeImg").addEventListener("click", () => card.remove());
+                    };
+                    reader.readAsDataURL(file);
+                });
+            });
+
+        </script>
+
+
+        <script>
+            feather.replace();
+            const menuBtn = document.getElementById('menuBtn');
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+
+            menuBtn.addEventListener('click', () => {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            });
+
+            overlay.addEventListener('click', () => {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            });
+
+            function toggleDropdown(id, chevronId) {
+                const dropdown = document.getElementById(id);
+                const chevron = document.getElementById(chevronId);
+                dropdown.classList.toggle('hidden');
+                chevron.classList.toggle('rotate-180');
+            }
+        </script>
+        <script>
+            /* Company Select */
+            function toggleCompanyDropdown() {
+                document.getElementById("companyDropdown").classList.toggle("hidden");
+            }
+            function selectCompany(name) {
+                document.getElementById("selectedCompany").innerText = name;
+                document.getElementById("companyDropdown").classList.add("hidden");
+            }
+
+            /* Close dropdown if click outside */
+            document.addEventListener("click", function (e) {
+                const dropdown = document.getElementById("companyDropdown");
+                if (!e.target.closest("#companyDropdown") && !e.target.closest("button")) {
+                    dropdown.classList.add("hidden");
+                }
+            });
+        </script>
+
+    </div>
+</body>
+
+</html>

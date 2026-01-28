@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tailor's Pro Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body class="flex flex-col md:flex-row relative font-[Lato] min-h-screen">
+
+  <!-- Overlay -->
+  <div id="overlay" class="fixed inset-0 bg-opacity-50 hidden z-40 md:hidden"></div>
+
+  <!-- Sidebar -->
+  <div id="sidebar"
+    class="bg-[#55A7DA] w-64 min-h-screen p-5 text-[#FFFFFF] fixed md:relative md:translate-x-0 -translate-x-full transition-transform duration-300 ease-in-out z-50 flex-shrink-0">
+    <div class="flex items-center justify-center mb-10 mt-10">
+      <img src="images/logo-main.png" class="w-full max-w-[130px] object-contain" alt="Logo" />
+    </div>
+
+    <nav class="space-y-2 pt-5">
+      <a href="#" class="pl-5 flex items-center space-x-3 relative p-3 font-semibold">
+        <span class="absolute left-0 top-0 h-full w-1 bg-white"></span>
+        <i data-feather="grid"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <!-- Orders -->
+      <div class="relative">
+        <button onclick="toggleDropdown('ordersDropdown','ordersChevron')"
+          class="pl-5 flex items-center space-x-2 p-3 w-full text-left text-white/60 hover:text-white relative group">
+          <span
+            class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+          <i data-feather="shopping-cart"></i>
+          <span>All Orders</span>
+          <i class="fa fa-caret-down ml-auto transition-transform" id="ordersChevron"></i>
+        </button>
+        <div id="ordersDropdown" class="ml-8 mt-1 hidden space-y-1">
+          <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Pending Orders</a>
+          <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Completed Orders</a>
+          <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Cancelled Orders</a>
+        </div>
+      </div>
+
+      <!-- Gallery -->
+      <div class="relative">
+        <button onclick="toggleDropdown('galleryDropdown','galleryChevron')"
+          class="pl-5 flex items-center space-x-2 p-3 w-full text-left text-white/60 hover:text-white relative group">
+          <span
+            class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+          <i data-feather="image"></i>
+          <span>My Gallery</span>
+          <i class="fa fa-caret-down ml-auto transition-transform" id="galleryChevron"></i>
+        </button>
+        <div id="galleryDropdown" class="ml-8 mt-1 hidden space-y-1">
+          <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Photos</a>
+          <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Videos</a>
+          <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Documents</a>
+        </div>
+      </div>
+
+      <!-- Other Links -->
+      <a href="#" class="pl-5 flex items-center space-x-3 relative p-3 text-white/60 hover:text-white group">
+        <span
+          class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+        <i data-feather="users"></i>
+        <span>My Workers</span>
+      </a>
+      <a href="#" class="pl-5 flex items-center space-x-3 relative p-3 text-white/60 hover:text-white group">
+        <span
+          class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+        <i class="fa-solid fa-wallet text-[20px]"></i>
+        <span>My Wallet</span>
+      </a>
+      <a href="#" class="pl-5 flex items-center space-x-3 relative p-3 text-white/60 hover:text-white group">
+        <span
+          class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+        <i data-feather="home"></i>
+        <span>Stores</span>
+      </a>
+      <a href="#" class="pl-5 flex items-center space-x-3 relative p-3 text-white/60 hover:text-white group">
+        <span
+          class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+        <i data-feather="settings"></i>
+        <span>Settings</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <div class="flex-1 ml-0 p-4 sm:p-6 bg-white transition-all duration-300 ease-in-out overflow-hidden">
+    <!-- Header -->
+    <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+      <div class="flex items-center space-x-3">
+        <button id="menuBtn"
+          class="md:hidden p-2 bg-[#55A7DA] text-[#FFFFFF] rounded-lg focus:ring focus:ring-blue-300">
+          <i data-feather="menu"></i>
+        </button>
+        <div class="flex items-center gap-3 sm:gap-6">
+          <img src="images/tailor.png" alt="Tailor" class="w-12 h-12 sm:w-auto object-contain" />
+          <h1 class="text-[16px] sm:text-[18px] font-400 font-['InriaSerif']">The Tailor Shop</h1>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 sm:gap-3 lg:justify-end justify-start">
+        <button
+          class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-gray-100 rounded-lg  hover:bg-[#55A7DA] hover:text-white transition duration-200">
+          <i data-feather="file-text" class="w-5 h-5"></i><span>Create Order</span>
+        </button>
+        <button
+          class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-gray-100 rounded-lg  hover:bg-[#55A7DA] hover:text-white transition duration-200">
+          <i data-feather="user-plus" class="w-5 h-5"></i><span>Create Customer</span>
+        </button>
+        <button
+          class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-gray-100 rounded-lg  hover:bg-[#55A7DA] hover:text-white transition duration-200">
+          <i data-feather="shopping-bag" class="w-5 h-5"></i><span>Add New Store</span>
+        </button>
+        <button class="p-3 bg-[#55A7DA] text-[#FFFFFF] rounded-lg hover:bg-gray-600 shadow-sm transition duration-200">
+          <i data-feather="log-out" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Container -->
+    <div class="max-w-6xl mx-auto p-5 font-['Lato']">
+      <div class="flex justify-between lg:flex-nowrap lg:gap-5 gap-2 flex-wrap mt-5 mb-5">
+        <!-- Dropdown -->
+        <div class="relative">
+          <button id="dropdownButton"
+            class="bg-[#55A7DA] font-['InriaSerif'] text-[#FFFFFF] px-4 py-2 rounded-md text-[16px] flex items-center gap-1">
+            The Tailors Co.
+            <i class="fa fa-caret-down" aria-hidden="true"></i>
+          </button>
+
+          <!-- Dropdown Menu -->
+          <div id="dropdownMenu"
+            class="hidden absolute z-10 mt-2 bg-white border border-gray-200 rounded-md shadow-md w-40">
+            <a href="#" class="block px-4 py-2 text-[16px] text-[#191919] hover:bg-gray-100">The Tailors Co.</a>
+            <a href="#" class="block px-4 py-2 text-[16px] text-[#191919] hover:bg-gray-100">Fashion Studio</a>
+            <a href="#" class="block px-4 py-2 text-[16px] text-[#191919] hover:bg-gray-100">Tailor Hub</a>
+          </div>
+        </div>
+
+        <!-- Title -->
+        <h1 class="text-[20px] md:text-xl font-medium text-center flex-1 font-['InriaSerif']">Workers</h1>
+        <!-- Add Worker Button -->
+        <button id="openModal"
+          class="border border-gray-400 rounded-full px-4 py-2 text-[16px] hover:bg-gray-100 transition">
+          + Add New Worker
+        </button>
+      </div>
+      <!-- Worker List -->
+      <div class="w-full space-y-3">
+        <!-- Repeatable Worker Row -->
+        <div
+          class="bg-[#FBFBFB] relative shadow-md rounded-md p-4 pl-10 pr-10 flex flex-wrap md:flex-nowrap justify-between items-center">
+          <span class="font-medium text-[#191919]">Nick Smith</span>
+          <span class="text-[#191919] text-[16px]">+91 12345 67893</span>
+          <div class="text-[#191919] text-[16px] mt-2 md:mt-0">Last Login: 07/11/2025</div>
+          <div class="flex justify-between items-center gap-5 pr-5">
+            <span class="text-[#191919] text-[16px]">Worker Status</span>
+
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" class="sr-only peer" />
+              <div class="w-16 h-7 bg-[#F3F3F3] shadow-md rounded-full toggle-bg peer-checked:bg-[#55A7DA] 
+                      after:content-[''] after:absolute after:top-[1px] after:left-[2px]
+                      after:bg-[#D9D9D9] after:border after:border-gray-300 after:rounded-full 
+                      after:h-7 after:w-7 after:transition-all peer-checked:after:translate-x-full"></div>
+            </label>
+          </div>
+          <div class="absolute -right-5">
+            <button class="px-2.5 py-2 bg-[#FFFFFF] rounded-full hover:bg-[#55A7DA] transition shadow-md"><i
+                class="fa fa-chevron-right text-[#55A7DA] hover:text-[#FFFFFF]"></i></button>
+          </div>
+        </div>
+      </div>
+      <!-- Worker List -->
+      <div class="w-full space-y-3 mt-5">
+        <!-- Repeatable Worker Row -->
+        <div
+          class="bg-[#FBFBFB] relative shadow-md rounded-md p-4 pl-10 pr-10 flex flex-wrap md:flex-nowrap justify-between items-center">
+          <span class="font-medium text-[#191919]">Nick Smith</span>
+          <span class="text-[#191919] text-[16px]">+91 12345 67893</span>
+          <div class="text-[#191919] text-[16px] mt-2 md:mt-0">Last Login: 07/11/2025</div>
+          <div class="flex justify-between items-center gap-5 pr-5">
+            <span class="text-[#191919] text-[16px]">Worker Status</span>
+
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" class="sr-only peer" />
+              <div class="w-16 h-7.5 bg-[#F3F3F3] shadow-md rounded-full toggle-bg peer-checked:bg-[#55A7DA] 
+                      after:content-[''] after:absolute after:top-[1px] after:left-[2px]
+                      after:bg-[#D9D9D9] after:shadow-md after:border after:border-gray-300 after:rounded-full 
+                      after:h-7 after:w-7 after:transition-all peer-checked:after:translate-x-full"></div>
+            </label>
+          </div>
+          <div class="absolute -right-5">
+            <button class="px-2.5 py-2 bg-[#FFFFFF] rounded-full hover:bg-[#55A7DA] transition shadow-md"><i
+                class="fa fa-chevron-right text-[#55A7DA] hover:text-[#FFFFFF]"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex justify-center mt-8">
+      <nav id="pagination" class="flex items-center gap-2"></nav>
+    </div>
+
+    <!-- Modal (Hidden by Default) -->
+    <div id="modal"
+      class="hidden fixed inset-0  bg-[#00000069] font-['Lato']  bg-opacity-40 flex items-center justify-center z-50">
+      <!-- Modal -->
+      <div class="bg-white rounded-lg shadow-lg w-80 sm:w-96 relative">
+
+        <!-- Close Button -->
+        <button id="closeModal"
+          class="absolute top-3 right-3 text-[#5F6368] hover:text-gray-700 text-[25px]">&times;</button>
+
+        <!-- Modal Header -->
+        <h2 class="text-center text-gray-800 font-medium text-lg mt-10 font-['InriaSerif']">Add Worker</h2>
+
+        <!-- Modal Content -->
+        <div class="px-6 py-5 space-y-4">
+          <!-- Full Name -->
+          <div>
+            <label class="block text-gray-700 text-[16px] mb-1">Full Name</label>
+            <input type="text" placeholder="Type here..."
+              class="w-full border border-gray-200 rounded-md px-3 py-2 focus:outline-none focus:ring-1 focus:ring-gray-400">
+          </div>
+
+          <!-- Phone Number -->
+          <div>
+            <label class="block text-gray-700 text-[16px] mb-1">Phone Number</label>
+            <input type="text" placeholder="Type here..."
+              class="w-full border border-gray-200 rounded-md px-3 py-2 focus:outline-none focus:ring-1 focus:ring-gray-400">
+          </div>
+          <!-- Job Role -->
+          <div>
+            <label class="block text-gray-700 text-[16px] mb-1">Job Role</label>
+            <select
+              class="w-full border border-gray-200 rounded-md px-3 py-2 bg-white text-[#D2D2D2] focus:outline-none focus:ring-1 focus:ring-gray-400">
+              <option value="">Select Role</option>
+              <option value="manager">Manager</option>
+              <option value="tailor">Tailor</option>
+              <option value="helper">Helper</option>
+            </select>
+          </div>
+
+          <!-- Save Button -->
+          <div class="text-center pt-3">
+            <button class="bg-[#55A7DA] text-white px-8 py-2 rounded-full hover:bg-[#0F0F0F] transition-all">
+              Save
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Dropdown toggle
+    const dropdownButton = document.getElementById('dropdownButton');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    dropdownButton.addEventListener('click', () => {
+      dropdownMenu.classList.toggle('hidden');
+    });
+    window.addEventListener('click', (e) => {
+      if (!dropdownButton.contains(e.target)) dropdownMenu.classList.add('hidden');
+    });
+
+    // Modal logic
+    const modal = document.getElementById('modal');
+    const openModal = document.getElementById('openModal');
+    const closeModal = document.getElementById('closeModal');
+    openModal.addEventListener('click', () => modal.classList.remove('hidden'));
+    closeModal.addEventListener('click', () => modal.classList.add('hidden'));
+    window.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.add('hidden');
+    });
+
+    // Add worker dynamically
+    const form = document.getElementById('addWorkerForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('workerName').value.trim();
+      const phone = document.getElementById('workerPhone').value.trim();
+      if (!name || !phone) return;
+
+      workerList.appendChild(newWorker);
+
+      modal.classList.add('hidden');
+      form.reset();
+    });
+  </script>
+
+  <script>
+    feather.replace();
+    function increaseQty(el) {
+      const input = el.parentElement.querySelector('input');
+      input.value = parseInt(input.value) + 1;
+    }
+
+    function decreaseQty(el) {
+      const input = el.parentElement.querySelector('input');
+      if (parseInt(input.value) > 1) {
+        input.value = parseInt(input.value) - 1;
+      }
+    }
+
+    const updateSummary = () => {
+      const products = document.querySelectorAll('[data-customer]');
+      const tableBody = document.getElementById('orderTable');
+      tableBody.innerHTML = '';
+      let total = 0, index = 1;
+
+      products.forEach(customer => {
+        const cards = customer.querySelectorAll('.shadow-md.rounded-md.p-3');
+        cards.forEach(card => {
+          const item = card.querySelector('p.font-medium').innerText;
+          const qty = parseInt(card.querySelector('.quantity').innerText);
+          const price = parseInt(card.querySelector('.price').value);
+          const subtotal = qty * price;
+          total += subtotal;
+
+          tableBody.innerHTML += `
+            <tr>
+              <td>${index++}</td>
+              <td>${item}</td>
+              <td>${qty}</td>
+              <td>₹${subtotal}</td>
+            </tr>`;
+        });
+      });
+
+      document.getElementById('totalAmount').innerText = '₹' + total;
+      const extra = parseInt(document.getElementById('extraCharges').value) || 0;
+      const discount = parseInt(document.getElementById('discount').value) || 0;
+      document.getElementById('finalPay').innerText = '₹' + (total + extra - discount);
+    };
+
+    document.addEventListener('input', e => {
+      if (e.target.classList.contains('price') || e.target.id === 'extraCharges' || e.target.id === 'discount')
+        updateSummary();
+    });
+
+    document.addEventListener('click', e => {
+      if (e.target.closest('.plus-btn')) {
+        const qtyElem = e.target.closest('.plus-btn').parentElement.querySelector('.quantity');
+        qtyElem.innerText = parseInt(qtyElem.innerText) + 1;
+        updateSummary();
+      }
+      if (e.target.closest('.minus-btn')) {
+        const qtyElem = e.target.closest('.minus-btn').parentElement.querySelector('.quantity');
+        qtyElem.innerText = Math.max(1, parseInt(qtyElem.innerText) - 1);
+        updateSummary();
+      }
+    });
+
+    // Image upload
+    const fabricDropZone = document.getElementById('fabricDropZone');
+    const fabricFileInput = document.getElementById('fabricFileInput');
+    const fabricImagePreview = document.getElementById('fabricImagePreview');
+
+    let fabricImages = [];
+
+    // Function to render images + add-more button
+    const renderFabricImages = () => {
+      fabricImagePreview.innerHTML = '';
+
+      // Show existing images
+      fabricImages.forEach((src, index) => {
+        const div = document.createElement('div');
+        div.classList.add('relative');
+        div.innerHTML = `
+        <img src="${src}" class="w-full h-32 object-cover rounded-lg shadow">
+        <button class="absolute top-1 right-1 bg-red-500 text-[#FFFFFF] rounded-full w-5 h-5 text-[16px] flex items-center justify-center fabric-delete-img">&times;</button>
+      `;
+        fabricImagePreview.appendChild(div);
+
+        // Delete handler
+        div.querySelector('.fabric-delete-img').addEventListener('click', () => {
+          fabricImages.splice(index, 1);
+          updateFabricView();
+        });
+      });
+
+      // If fewer than 5, add “Add More” card
+      if (fabricImages.length < 5) {
+        const addMoreDiv = document.createElement('div');
+        addMoreDiv.classList.add(
+          'flex', 'flex-col', 'items-center', 'justify-center', 'border', 'border-dashed',
+          'border-gray-300', 'rounded-lg', 'h-32', 'cursor-pointer', 'hover:border-[#55A7DA]', 'hover:text-[#55A7DA]', 'transition'
+        );
+        addMoreDiv.innerHTML = `
+        <i class="fas fa-plus text-[18px] mb-1"></i>
+        <p class="text-[16px]">Add More</p>
+      `;
+        addMoreDiv.addEventListener('click', () => fabricFileInput.click());
+        fabricImagePreview.appendChild(addMoreDiv);
+      }
+    };
+
+    // Function to update view (toggle drop zone or preview)
+    const updateFabricView = () => {
+      if (fabricImages.length > 0) {
+        fabricDropZone.classList.add('hidden');
+        fabricImagePreview.classList.remove('hidden');
+        renderFabricImages();
+      } else {
+        fabricImagePreview.classList.add('hidden');
+        fabricDropZone.classList.remove('hidden');
+      }
+    };
+
+    // Handle file uploads
+    const handleFabricUpload = (files) => {
+      const remainingSlots = 5 - fabricImages.length;
+      const validFiles = [...files].slice(0, remainingSlots);
+
+      validFiles.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          fabricImages.push(e.target.result);
+          updateFabricView();
+        };
+        reader.readAsDataURL(file);
+      });
+    };
+
+    // Input change
+    fabricFileInput.addEventListener('change', (e) => {
+      handleFabricUpload(e.target.files);
+      fabricFileInput.value = ''; // reset input
+    });
+
+    // Drag & Drop events
+    fabricDropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      fabricDropZone.classList.add('border-[#55A7DA]', 'bg-[#FBFBFB]');
+    });
+    fabricDropZone.addEventListener('dragleave', (e) => {
+      e.preventDefault();
+      fabricDropZone.classList.remove('border-[#55A7DA]', 'bg-[#FBFBFB]');
+    });
+    fabricDropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      fabricDropZone.classList.remove('border-[#55A7DA]', 'bg-[#FBFBFB]');
+      handleFabricUpload(e.dataTransfer.files);
+    });
+
+    updateSummary();
+  </script>
+
+  <script>
+    feather.replace();
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+
+    menuBtn.addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full');
+      overlay.classList.remove('hidden');
+    });
+
+    overlay.addEventListener('click', () => {
+      sidebar.classList.add('-translate-x-full');
+      overlay.classList.add('hidden');
+    });
+
+    function toggleDropdown(id, chevronId) {
+      const dropdown = document.getElementById(id);
+      const chevron = document.getElementById(chevronId);
+      dropdown.classList.toggle('hidden');
+      chevron.classList.toggle('rotate-180');
+    }
+  </script>
+
+</body>
+
+</html>

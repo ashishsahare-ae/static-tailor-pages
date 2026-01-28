@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tailor's Pro Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body class="flex flex-col md:flex-row relative font-[Lato] min-h-screen">
+
+    <!-- Overlay -->
+    <div id="overlay" class="fixed inset-0 bg-opacity-50 hidden z-40 md:hidden"></div>
+
+    <!-- Sidebar -->
+    <div id="sidebar"
+        class="bg-[#55A7DA] w-64 min-h-screen p-5 text-white fixed md:relative md:translate-x-0 -translate-x-full transition-transform duration-300 ease-in-out z-50 flex-shrink-0">
+        <div class="flex items-center justify-center mb-10 mt-10">
+            <img src="images/logo-main.png" class="w-full max-w-[130px] object-contain" alt="Logo" />
+        </div>
+
+        <nav class="space-y-2 pt-5">
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-3 font-semibold">
+                <span class="absolute left-0 top-0 h-full w-1 bg-white"></span>
+                <i data-feather="grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <!-- Orders -->
+            <div class="relative">
+                <button onclick="toggleDropdown('ordersDropdown','ordersChevron')"
+                    class="pl-5 flex items-center space-x-2 p-3 w-full text-left text-white/60 hover:text-white relative group">
+                    <span
+                        class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                    <i data-feather="shopping-cart"></i>
+                    <span>All Orders</span>
+                    <i class="fa fa-caret-down ml-auto transition-transform" id="ordersChevron"></i>
+                </button>
+                <div id="ordersDropdown" class="ml-8 mt-1 hidden space-y-1">
+                    <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Pending Orders</a>
+                    <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Completed Orders</a>
+                    <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Cancelled Orders</a>
+                </div>
+            </div>
+
+            <!-- Gallery -->
+            <div class="relative">
+                <button onclick="toggleDropdown('galleryDropdown','galleryChevron')"
+                    class="pl-5 flex items-center space-x-2 p-3 w-full text-left text-white/60 hover:text-white relative group">
+                    <span
+                        class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                    <i data-feather="image"></i>
+                    <span>My Gallery</span>
+                    <i class="fa fa-caret-down ml-auto transition-transform" id="galleryChevron"></i>
+                </button>
+                <div id="galleryDropdown" class="ml-8 mt-1 hidden space-y-1">
+                    <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Photos</a>
+                    <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Videos</a>
+                    <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Documents</a>
+                </div>
+            </div>
+
+            <!-- Other Links -->
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-3 text-white/60 hover:text-white group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i data-feather="users"></i>
+                <span>My Workers</span>
+            </a>
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-3 text-white/60 hover:text-white group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i class="fa-solid fa-wallet text-[20px]"></i>
+                <span>My Wallet</span>
+            </a>
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-3 text-white/60 hover:text-white group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i data-feather="home"></i>
+                <span>Stores</span>
+            </a>
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-3 text-white/60 hover:text-white group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i data-feather="settings"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div
+        class="flex-1 ml-0 p-4 sm:p-6 bg-white transition-all duration-300 ease-in-out font-['InriaSerif'] overflow-hidden">
+
+        <!-- Header -->
+        <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+            <div class="flex items-center space-x-3">
+                <button id="menuBtn"
+                    class="md:hidden p-2 bg-[#55A7DA] text-white rounded-lg focus:ring focus:ring-blue-300">
+                    <i data-feather="menu"></i>
+                </button>
+                <div class="flex items-center gap-3 sm:gap-6">
+                    <img src="images/tailor.png" alt="Tailor" class="w-12 h-12 sm:w-auto object-contain" />
+                    <h1 class="lg:text-[20px] text-[18px]  font-400 font-['InriaSerif']">The Tailor Shop</h1>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3 sm:gap-3 lg:justify-end justify-start">
+                <button
+                    class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-[#fff] shadow-md rounded-lg  hover:bg-[#55A7DA] hover:text-white transition duration-200">
+                    <i data-feather="file-text" class="w-5 h-5"></i><span>Create Order</span>
+                </button>
+                <button
+                    class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-[#fff] shadow-md rounded-lg  hover:bg-[#55A7DA] hover:text-white transition duration-200">
+                    <i data-feather="user-plus" class="w-5 h-5"></i><span>Create Customer</span>
+                </button>
+                <button
+                    class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-[#fff] shadow-md rounded-lg  hover:bg-[#55A7DA] hover:text-white transition duration-200">
+                    <i data-feather="shopping-bag" class="w-5 h-5"></i><span>Add New Store</span>
+                </button>
+                <button
+                    class="p-3 bg-[#55A7DA] text-white rounded-lg hover:bg-gray-600 shadow-sm transition duration-200">
+                    <i data-feather="log-out" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto flex items-center justify-end space-x-4 mb-3">
+            <!-- WhatsApp Icon -->
+            <a href="#" class="text-green-500 text-2xl hover:text-green-600 transition" title="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+
+            <!-- Download Icon -->
+            <a href="#" class="text-gray-600 text-xl hover:text-gray-800 transition" title="Download">
+                <i class="fa-solid fa-download"></i>
+            </a>
+        </div>
+        <div class="max-w-6xl mx-auto bg-white shadow-lg rounded-lg">
+
+
+            <!-- Header -->
+            <div class="flex flex-col justify-between pb-4">
+                <div class="flex justify-between items-center border-b border-gray-200">
+                    <div class="flex items-center gap-3 sm:gap-6 p-3">
+                        <img src="images/tailor.png" alt="Tailor" class="w-15 h-15 sm:w-auto object-contain" />
+                        <h1 class="lg:text-[20px] text-[18px] font-[500] font-['InriaSerif']">The Tailor Shop</h1>
+                    </div>
+                    <div class=" p-3">
+                        <h2 class="text-xl font-semibold">Invoice</h2>
+                    </div>
+                </div>
+                <div class="flex justify-between lg:flex-nowrap flex-wrap  mt-4 p-3">
+                    <div class="text-[#1E1E1E]">
+                        <p class="text-[16px]">Xyz,Street name,city</p>
+                        <p class="text-[16px]">Contact Number: +91 00000 00000</p>
+                    </div>
+                    <div class="text-[#1E1E1E]">
+                        <p class="text-[16px]">Date: 09/04/2025</p>
+                        <p class="text-[16px]">Customer Name: Nick Smith</p>
+                        <p class="text-[16px]">Order ID:#3493746BD</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delivery -->
+            <div class="flex justify-between border-t border-gray-200 py-3 mt-2 p-3 font-['Lato']">
+                <p class="font-medium">Delivery</p>
+                <p>Wed, 8th Oct,2025</p>
+            </div>
+
+            <!-- Table Section -->
+            <!-- Table Section -->
+            <section class="overflow-x-auto">
+                <div class="min-w-full inline-block align-middle">
+                    <div class="overflow-hidden rounded-lg">
+                        <table class="min-w-full text-[16px] border-collapse">
+                            <thead class="bg-[#FAFAFA] border-b border-gray-200">
+                                <tr>
+                                    <th class="p-3 text-left font-semibold text-gray-700 whitespace-nowrap">Items</th>
+                                    <th class="p-3 text-left font-semibold text-gray-700 whitespace-nowrap">Images</th>
+                                    <th class="p-3 text-left font-semibold text-gray-700 whitespace-nowrap">Qty.</th>
+                                    <th class="p-3 text-left font-semibold text-gray-700 whitespace-nowrap">Price</th>
+                                </tr>
+                            </thead>
+
+                            <tbody class="bg-[#FAFAFA] divide-y divide-gray-200">
+                                <tr>
+                                    <td class="p-3 whitespace-nowrap">Shirt</td>
+                                    <td class="p-3 flex space-x-2">
+                                        <img src="images/f1.png" class="w-10 h-10 rounded">
+                                        <img src="images/f1.png" class="w-10 h-10 rounded">
+                                        <img src="images/f1.png" class="w-10 h-10 rounded">
+                                    </td>
+                                    <td class="p-3 whitespace-nowrap">1</td>
+                                    <td class="p-3 whitespace-nowrap">₹200</td>
+                                </tr>
+
+                                <tr>
+                                    <td class="p-3 whitespace-nowrap">Shirt</td>
+                                    <td class="p-3 flex space-x-2">
+                                        <img src="images/f1.png" class="w-10 h-10 rounded">
+                                        <img src="images/f1.png" class="w-10 h-10 rounded">
+                                    </td>
+                                    <td class="p-3 whitespace-nowrap">1</td>
+                                    <td class="p-3 whitespace-nowrap">₹200</td>
+                                </tr>
+
+                                <tr>
+                                    <td class="p-3 whitespace-nowrap">Shirt</td>
+                                    <td class="p-3 flex space-x-2">
+                                        <img src="images/f1.png" class="w-10 h-10 rounded">
+                                        <img src="images/f1.png" class="w-10 h-10 rounded">
+                                        <img src="images/f1.png" class="w-10 h-10 rounded">
+                                    </td>
+                                    <td class="p-3 whitespace-nowrap">1</td>
+                                    <td class="p-3 whitespace-nowrap">₹200</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            <div class="w-full bg-white mt-5">
+
+                <!-- Row: Additional Charges -->
+                <div class="flex justify-between items-center px-6 py-4 bg-[#FAFAFA]">
+                    <span class="text-[16px] text-gray-800 font-normal">Additional Charges:</span>
+                    <span class="text-[16px] text-gray-800 font-normal">₹60</span>
+                </div>
+
+                <!-- Row: Discount amount -->
+                <div class="flex justify-between items-center px-6 py-4 bg-[#FAFAFA]">
+                    <span class="text-[16px] text-gray-800 font-normal">Discount amount:</span>
+                    <span class="text-[16px] text-gray-800 font-normal">₹100</span>
+                </div>
+
+                <!-- Row: Advance payment -->
+                <div class="flex justify-between items-center px-6 py-4 bg-[#FAFAFA]">
+                    <span class="text-[16px] text-gray-800 font-normal">Advance payment:</span>
+                    <span class="text-[16px] text-gray-800 font-normal">₹400</span>
+                </div>
+
+                <!-- Total Payable Amount section -->
+                <div class="flex justify-between items-center px-6 py-4 bg-[#FAFAFA] mt-5">
+                    <span class="text-[18px] font-semibold text-gray-900">Total payable amount:</span>
+                    <span class="text-[18px] font-semibold text-gray-900">₹560</span>
+                </div>
+
+                <!-- Total Amount in words -->
+                <div class="px-1 py-4">
+                    <p class="text-[16px] text-gray-800">
+                        Total Amount( In words): INR five hundred and fifty rupees only
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Cloth Images -->
+            <div class="mt-2">
+                <p class="font-medium mb-2 text-start">Cloth Images</p>
+                <div class="flex space-x-4 p-3">
+                    <img src="images/s1.png" class="w-24 h-28 object-cover rounded">
+                    <img src="images/s2.png" class="w-24 h-28 object-cover rounded">
+                </div>
+            </div>
+
+            <!-- Bank Details + QR -->
+            <div class="mt-4 border-t border-gray-200 pt-4 font-['Lato']">
+
+                <h2 class="font-semibold font-['InriaSerif'] pl-3">Bank Details</h2>
+                <div class="lg:flex flex-wrap items-center justify-between p-3">
+                    <div class="lg:w-9/12 w-full flex gap-10">
+                        <div class="text-[16px] space-y-2">
+                            <p>Account Holder: Tailors Pro Pvt. Ltd.</p>
+                            <p>Bank Name: xyz bank</p>
+                            <p>A/C Number: 1234567891</p>
+                        </div>
+                        <div class="text-[16px] space-y-2 flex flex-col justify-start">
+                            <p>IFSC Code: HDFC0001234</p>
+                            <p>UPI ID: demo123@okaxis</p>
+                        </div>
+                    </div>
+                    <div class="lg:w-3/12 w-full flex justify-center lg:mt-0 mt-5">
+                        <img src="images/qr.png" class="w-28 h-28">
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Terms -->
+            <div class="mt-3 text-[16px] border-t border-gray-200 pt-4">
+                <p class="font-medium pl-3 pl-3">Terms & Conditions</p>
+                <ul class="list-disc ml-4 text-[16px] space-y-1 p-3 font-['Lato']">
+                    <li>Orders are processed only after confirmation of measurements and details</li>
+                    <li>Advance payments are non-refundable</li>
+                    <li>One basic alteration is included; extra alterations may be charged</li>
+                </ul>
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center mt-10 pb-7">
+                <p class="text-[18px] text-[#202020]">Thank You</p>
+                <p class="text-[16px] text-[#212121a1]">Powered By Tailor’s Pro</p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        feather.replace();
+        function increaseQty(el) {
+            const input = el.parentElement.querySelector('input');
+            input.value = parseInt(input.value) + 1;
+        }
+
+        function decreaseQty(el) {
+            const input = el.parentElement.querySelector('input');
+            if (parseInt(input.value) > 1) {
+                input.value = parseInt(input.value) - 1;
+            }
+        }
+
+        const updateSummary = () => {
+            const products = document.querySelectorAll('[data-customer]');
+            const tableBody = document.getElementById('orderTable');
+            tableBody.innerHTML = '';
+            let total = 0, index = 1;
+
+            products.forEach(customer => {
+                const cards = customer.querySelectorAll('.shadow-md.rounded-md.p-3');
+                cards.forEach(card => {
+                    const item = card.querySelector('p.font-medium').innerText;
+                    const qty = parseInt(card.querySelector('.quantity').innerText);
+                    const price = parseInt(card.querySelector('.price').value);
+                    const subtotal = qty * price;
+                    total += subtotal;
+
+                    tableBody.innerHTML += `
+            <tr>
+              <td>${index++}</td>
+              <td>${item}</td>
+              <td>${qty}</td>
+              <td>₹${subtotal}</td>
+            </tr>`;
+                });
+            });
+
+            document.getElementById('totalAmount').innerText = '₹' + total;
+            const extra = parseInt(document.getElementById('extraCharges').value) || 0;
+            const discount = parseInt(document.getElementById('discount').value) || 0;
+            document.getElementById('finalPay').innerText = '₹' + (total + extra - discount);
+        };
+
+        document.addEventListener('input', e => {
+            if (e.target.classList.contains('price') || e.target.id === 'extraCharges' || e.target.id === 'discount')
+                updateSummary();
+        });
+
+        document.addEventListener('click', e => {
+            if (e.target.closest('.plus-btn')) {
+                const qtyElem = e.target.closest('.plus-btn').parentElement.querySelector('.quantity');
+                qtyElem.innerText = parseInt(qtyElem.innerText) + 1;
+                updateSummary();
+            }
+            if (e.target.closest('.minus-btn')) {
+                const qtyElem = e.target.closest('.minus-btn').parentElement.querySelector('.quantity');
+                qtyElem.innerText = Math.max(1, parseInt(qtyElem.innerText) - 1);
+                updateSummary();
+            }
+        });
+
+        // Image upload
+        const fabricDropZone = document.getElementById('fabricDropZone');
+        const fabricFileInput = document.getElementById('fabricFileInput');
+        const fabricImagePreview = document.getElementById('fabricImagePreview');
+
+        let fabricImages = [];
+
+        // Function to render images + add-more button
+        const renderFabricImages = () => {
+            fabricImagePreview.innerHTML = '';
+
+            // Show existing images
+            fabricImages.forEach((src, index) => {
+                const div = document.createElement('div');
+                div.classList.add('relative');
+                div.innerHTML = `
+        <img src="${src}" class="w-full h-32 object-cover rounded-lg shadow">
+        <button class="absolute top-1 right-1 bg-red-500 text-white rounded-full w-5 h-5 text-[16px] flex items-center justify-center fabric-delete-img">&times;</button>
+      `;
+                fabricImagePreview.appendChild(div);
+
+                // Delete handler
+                div.querySelector('.fabric-delete-img').addEventListener('click', () => {
+                    fabricImages.splice(index, 1);
+                    updateFabricView();
+                });
+            });
+
+            // If fewer than 5, add “Add More” card
+            if (fabricImages.length < 5) {
+                const addMoreDiv = document.createElement('div');
+                addMoreDiv.classList.add(
+                    'flex', 'flex-col', 'items-center', 'justify-center', 'border', 'border-dashed',
+                    'border-gray-300', 'rounded-lg', 'h-32', 'cursor-pointer', 'hover:border-[#55A7DA]', 'hover:text-[#55A7DA]', 'transition'
+                );
+                addMoreDiv.innerHTML = `
+        <i class="fas fa-plus text-[18px] mb-1"></i>
+        <p class="text-[16px]">Add More</p>
+      `;
+                addMoreDiv.addEventListener('click', () => fabricFileInput.click());
+                fabricImagePreview.appendChild(addMoreDiv);
+            }
+        };
+
+        // Function to update view (toggle drop zone or preview)
+        const updateFabricView = () => {
+            if (fabricImages.length > 0) {
+                fabricDropZone.classList.add('hidden');
+                fabricImagePreview.classList.remove('hidden');
+                renderFabricImages();
+            } else {
+                fabricImagePreview.classList.add('hidden');
+                fabricDropZone.classList.remove('hidden');
+            }
+        };
+
+        // Handle file uploads
+        const handleFabricUpload = (files) => {
+            const remainingSlots = 5 - fabricImages.length;
+            const validFiles = [...files].slice(0, remainingSlots);
+
+            validFiles.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    fabricImages.push(e.target.result);
+                    updateFabricView();
+                };
+                reader.readAsDataURL(file);
+            });
+        };
+
+        // Input change
+        fabricFileInput.addEventListener('change', (e) => {
+            handleFabricUpload(e.target.files);
+            fabricFileInput.value = ''; // reset input
+        });
+
+        // Drag & Drop events
+        fabricDropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fabricDropZone.classList.add('border-[#55A7DA]', 'bg-gray-50');
+        });
+        fabricDropZone.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            fabricDropZone.classList.remove('border-[#55A7DA]', 'bg-gray-50');
+        });
+        fabricDropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fabricDropZone.classList.remove('border-[#55A7DA]', 'bg-gray-50');
+            handleFabricUpload(e.dataTransfer.files);
+        });
+
+        updateSummary();
+    </script>
+
+    <script>
+        feather.replace();
+        const menuBtn = document.getElementById('menuBtn');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+
+        menuBtn.addEventListener('click', () => {
+            sidebar.classList.remove('-translate-x-full');
+            overlay.classList.remove('hidden');
+        });
+
+        overlay.addEventListener('click', () => {
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        });
+
+        function toggleDropdown(id, chevronId) {
+            const dropdown = document.getElementById(id);
+            const chevron = document.getElementById(chevronId);
+            dropdown.classList.toggle('hidden');
+            chevron.classList.toggle('rotate-180');
+        }
+    </script>
+</body>
+
+</html>

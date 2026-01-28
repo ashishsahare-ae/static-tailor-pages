@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailor's Pro Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body class="bg-gray-100 flex relative">
+
+    <!-- Overlay (hidden by default) -->
+    <div id="overlay" class="fixed inset-0 bg-opacity-50 hidden z-40"></div>
+
+    <!-- Sidebar -->
+    <div id="sidebar"
+        class="bg-[#55A7DA] w-64 min-h-screen p-5 text-white fixed md:relative md:translate-x-0 -translate-x-full transition-transform duration-300 ease-in-out z-50">
+
+        <!-- Logo -->
+        <div class="flex items-center justify-center mb-10 mt-10">
+            <img src="images/logo-main.png" class="w-full max-w-[130px]">
+        </div>
+
+        <!-- Nav -->
+        <nav class="space-y-2 pt-5">
+            <!-- Dashboard (active) -->
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-2 font-semibold">
+                <span class="absolute left-0 top-0 h-full w-1 bg-white"></span>
+                <i data-feather="grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <!-- All Orders Dropdown -->
+            <div class="relative">
+                <button onclick="toggleDropdown('ordersDropdown','ordersChevron')"
+                    class="pl-5 flex items-center space-x-2 p-2 w-full text-left text-white/60 hover:text-white relative group">
+                    <span
+                        class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                    <i data-feather="shopping-cart"></i>
+                    <span>All Orders</span>
+                    <i class="fa fa-caret-down" id="ordersChevron" class="ml-auto transition-transform"></i>
+                </button>
+                <div id="ordersDropdown" class="ml-8 mt-1 hidden space-y-1">
+                    <a href="#" class="block px-2 py-1 text-sm text-white/60 hover:text-white">Pending Orders</a>
+                    <a href="#" class="block px-2 py-1 text-sm text-white/60 hover:text-white">Completed Orders</a>
+                    <a href="#" class="block px-2 py-1 text-sm text-white/60 hover:text-white">Cancelled Orders</a>
+                </div>
+            </div>
+
+            <!-- My Gallery Dropdown -->
+            <div class="relative">
+                <button onclick="toggleDropdown('galleryDropdown','galleryChevron')"
+                    class="pl-5 flex items-center space-x-2 p-2 w-full text-left text-white/60 hover:text-white relative group">
+                    <span
+                        class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                    <i data-feather="image"></i>
+                    <span>My Gallery</span>
+                    <i class="fa fa-caret-down" id="galleryChevron" class="ml-auto transition-transform"></i>
+                </button>
+                <div id="galleryDropdown" class="ml-8 mt-1 hidden space-y-1">
+                    <a href="#" class="block px-2 py-1 text-sm text-white/60 hover:text-white">Photos</a>
+                    <a href="#" class="block px-2 py-1 text-sm text-white/60 hover:text-white">Videos</a>
+                    <a href="#" class="block px-2 py-1 text-sm text-white/60 hover:text-white">Documents</a>
+                </div>
+            </div>
+
+            <!-- My Workers -->
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-2 text-white/60 hover:text-white group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i data-feather="users"></i>
+                <span>My Workers</span>
+            </a>
+
+            <!-- Stores -->
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-2 text-white/60 hover:text-white group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i data-feather="home"></i>
+                <span>Stores</span>
+            </a>
+
+            <!-- Settings -->
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-2 text-white/60 hover:text-white group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i data-feather="settings"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 ml-0 p-6 transition-all duration-300 ease-in-out bg-white">
+
+        <!-- Header -->
+        <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+            <div class="flex items-center space-x-3">
+                <button id="menuBtn"
+                    class="md:hidden p-2 bg-[#55A7DA] text-white rounded-lg focus:ring focus:ring-blue-300">
+                    <i data-feather="menu"></i>
+                </button>
+                <div class="flex items-center gap-3 sm:gap-6">
+                    <img src="images/tailor.png" alt="Tailor" class="w-12 h-12 sm:w-auto object-contain" />
+                    <h1 class="text-[16px] sm:text-[18px] font-400 font-['InriaSerif']">The Tailor Shop</h1>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 sm:gap-3 lg:justify-end justify-start">
+                <button
+                    class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-gray-100 rounded-lg  hover:bg-[#55A7DA] hover:text-white transition duration-200">
+                    <i data-feather="file-text" class="w-5 h-5"></i><span>Create Order</span>
+                </button>
+                <button
+                    class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-gray-100 rounded-lg  hover:bg-[#55A7DA] hover:text-white transition duration-200">
+                    <i data-feather="user-plus" class="w-5 h-5"></i><span>Create Customer</span>
+                </button>
+                <button
+                    class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-gray-100 rounded-lg  hover:bg-[#55A7DA] hover:text-white transition duration-200">
+                    <i data-feather="shopping-bag" class="w-5 h-5"></i><span>Add New Store</span>
+                </button>
+                <button
+                    class="p-3 bg-[#55A7DA] text-white rounded-lg hover:bg-gray-600 shadow-sm transition duration-200">
+                    <i data-feather="log-out" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+        <div class="flex justify-center items-center">
+            <div class="w-full max-w-6xl bg-white lg:p-8 p-2 rounded-lg">
+                <!-- Step Indicator -->
+                <div class="flex justify-start items-start space-x-6 mb-8">
+                    <div id="step1Indicator"
+                        class="w-8 h-8 flex items-center justify-center border border-black rounded-full text-black">1
+                    </div>
+                    <span>→</span>
+                    <div id="step2Indicator"
+                        class="w-8 h-8 flex items-center justify-center border border-gray-300 rounded-full text-gray-400">
+                        2
+                    </div>
+                    <span>→</span>
+                    <div id="step3Indicator"
+                        class="w-8 h-8 flex items-center justify-center border border-gray-300 rounded-full text-gray-400">
+                        3
+                    </div>
+                </div>
+                <!-- Step 1 -->
+                <div id="step1" class="step">
+                    <h2 class="text-center font-semibold mb-6 font-['InriaSerif']">Shop Details</h2>
+                    <!-- Basic Fields -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <input type="text" placeholder="Name"
+                            class="w-full rounded px-4 py-3 bg-[#FAFAFA] placeholder:text-[#888888]">
+                        <input type="text" placeholder="Shop Code"
+                            class="w-full rounded px-4 py-3 bg-[#FAFAFA] placeholder:text-[#888888]">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <input type="text" placeholder="Phone Number"
+                            class="w-full rounded px-4 py-3  bg-[#FAFAFA] placeholder:text-[#888888]">
+                        <input type="text" placeholder="WhatsApp Number"
+                            class="w-full rounded px-4 py-3 bg-[#FAFAFA] placeholder:text-[#888888]">
+                    </div>
+                    <input type="text" placeholder="Address"
+                        class="w-full rounded px-4 py-6 mb-4 bg-[#FAFAFA] placeholder:text-[#888888]">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                        <input type="text" placeholder="City"
+                            class="w-full rounded px-4 py-3 bg-[#FAFAFA] placeholder:text-[#888888]">
+                        <input type="text" placeholder="State"
+                            class="w-full rounded px-4 py-3 bg-[#FAFAFA] placeholder:text-[#888888]">
+                        <input type="text" placeholder="Country"
+                            class="w-full rounded px-4 py-3 bg-[#FAFAFA] placeholder:text-[#888888]">
+                        <input type="text" placeholder="Postal Code"
+                            class="w-full rounded px-4 py-3 bg-[#FAFAFA] placeholder:text-[#888888]">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <input type="text" placeholder="Website URL"
+                            class="w-full rounded px-4 py-3 bg-[#FAFAFA] placeholder:text-[#888888]">
+                        <input type="text" placeholder="Instagram ID"
+                            class="w-full rounded px-4 py-3 bg-[#FAFAFA] placeholder:text-[#888888]">
+                    </div>
+                    <!-- Upload Logo & Store Images -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8 font-['InriaSerif']">
+                        <!-- Upload Logo -->
+                        <div>
+                            <h3 class="font-bold  text-gray-700 mb-8">Upload Logo</h3>
+                            <div id="logoUploadBox"
+                                class="border border-gray-200 border-dashed rounded-lg flex flex-col justify-center items-center h-40 text-gray-500 cursor-pointer hover:border-gray-400 transition">
+                                <i
+                                    class="fas fa-plus text-[20px] mb-5 bg-[#F1F1F1] text-[#000000] !p-[15px] !w-[47px] !h-[45px] rounded-full shadow-xl"></i>
+                                <p class="text-sm">Drag & Drop Here</p>
+                                <input type="file" accept="image/*" id="logoInput" class="hidden" />
+                            </div>
+                            <div id="logoPreview" class="flex flex-wrap gap-3 mt-3"></div>
+                        </div>
+                        <!-- Upload Store Images -->
+                        <div>
+                            <h3 class="font-bold  text-gray-700 mb-8">Upload Store Image</h3>
+                            <div id="storeUploadBox"
+                                class="border border-gray-200 border-dashed rounded-lg flex flex-col justify-center items-center h-40 text-gray-500 cursor-pointer hover:border-gray-400 transition">
+                                <i
+                                    class="fas fa-plus text-[20px] mb-5 bg-[#F1F1F1] text-[#000000] !p-[15px] !w-[47px] !h-[45px] rounded-full shadow-xl"></i>
+                                <p class="text-sm">Drag & Drop Here</p>
+                                <input type="file" accept="image/*" id="storeInput" class="hidden" multiple />
+                            </div>
+                            <div id="storePreview" class="flex flex-wrap gap-3 mt-3"></div>
+                        </div>
+                    </div>
+
+                    <!-- Save Button -->
+                    <div class="flex justify-center pt-8">
+                        <button
+                            class="bg-[#55A7DA] text-white px-8 py-2 rounded-full shadow-xl hover:bg-gray-500 transition font-['InriaSerif']">
+                            Save & Continue
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div id="step2" class="step hidden">
+                    <h2 class="text-center font-semibold mb-6">Stitch For</h2>
+                    <div class="flex justify-center">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-10 w-full h-full mb-[70px]">
+                            <div class="gender-card p-[40px]" data-gender="male">
+                                <i class="fa fa-male text-5xl text-gray-600 mb-2"></i>
+                                <p>Male</p>
+                                <span class="checkmark hidden absolute top-2 right-2 text-blue-500 text-xl"><i
+                                        class="fa fa-check-circle"></i></span>
+                            </div>
+                            <div class="gender-card p-[40px]" data-gender="female">
+                                <i class="fa fa-female text-5xl text-gray-600 mb-2"></i>
+                                <p>Female</p>
+                                <span class="checkmark hidden absolute top-2 right-2 text-blue-500 text-xl"><i
+                                        class="fa fa-check-circle"></i></span>
+                            </div>
+                            <div class="gender-card p-[40px]" data-gender="both">
+                                <i class="fa fa-male !w-[20px] text-5xl text-gray-600"></i>
+                                <i class="fa fa-female text-5xl text-gray-600"></i>
+                                <p class="mt-2">Both</p>
+                                <span class="checkmark hidden absolute top-2 right-2 text-blue-500 text-xl"><i
+                                        class="fa fa-check-circle"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-center">
+                        <button onclick="saveStep2()"
+                            class="bg-[#55A7DA] text-white px-10 py-2 rounded-full shadow-xl hover:bg-gray-500 transition">Save
+                            & Continue</button>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div id="step3" class="step hidden">
+                    <div class="w-full max-w-6xl mx-auto lg:p-6 p-0">
+                        <!-- Header -->
+                        <h1 class="text-center text-xl font-semibold mb-6">Create Folder</h1>
+
+                        <!-- Tabs -->
+                        <div class="flex justify-around gap-8 font-['InriaSerif'] border-b border-gray-200 mb-8">
+                            <button id="mensTab"
+                                class="tab-btn px-6 py-2 text-blue-500 border-b-3 text-[18px] border-blue-500 font-medium focus:outline-none">
+                                Men’s
+                            </button>
+                            <button id="womensTab"
+                                class="tab-btn px-6 py-2 text-gray-500 border-b-3 text-[18px] border-transparent hover:text-blue-500 hover:border-blue-500 transition font-medium focus:outline-none">
+                                Women’s
+                            </button>
+                        </div>
+
+                        <!-- Upload Section (shared but switches per tab) -->
+                        <div id="uploadSection">
+                            <!-- Folder Name -->
+                            <div class="mb-6">
+                                <label class="block text-gray-600 mb-2 font-medium text-center">Folder Name</label>
+                                <input type="text" id="folderName" placeholder="Type Here..."
+                                    class="w-full border border-gray-300 rounded-md px-4 py-3 placeholder-gray-400" />
+                            </div>
+                            <p class="text-[#000000] text-[18px] text-center mb-5">Attach Photos Or Videos</p>
+                            <!-- Upload Box -->
+                            <label for="fileUpload"
+                                class="upload-box shadow-md rounded-md p-8 flex flex-col items-center justify-center text-center mb-8 cursor-pointer hover:border-blue-400 transition">
+                                <img src="images/gallery.png"
+                                    class="mb-5 bg-[#F1F1F1] text-[#000000] p-2 !w-[47px] !h-[45px] rounded-full shadow-xl"></i>
+
+                                <p class="text-sm text-gray-400 mt-1">Drag & Drop Here</p>
+                            </label>
+                            <input type="file" id="fileUpload" accept="image/*,video/*" multiple class="hidden" />
+                        </div>
+
+                        <!-- Men’s Gallery -->
+                        <div id="mensGallery"
+                            class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 mb-8"></div>
+
+                        <!-- Women’s Gallery -->
+                        <div id="womensGallery"
+                            class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 mb-8 hidden">
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex justify-center items-center gap-6">
+                            <button
+                                class="bg-[#55A7DA] text-white px-8 py-2 rounded-full shadow-md hover:bg-gray-600 transition font-medium">
+                                Save & Continue
+                            </button>
+                            <div class="flex justify-end">
+                                <button
+                                    class="text-gray-400 hover:text-gray-600 px-6 py-2 transition font-medium border border-gray-500 rounded-full">
+                                    Skip & Next
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+     <script>
+        feather.replace();
+        const menuBtn = document.getElementById('menuBtn');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+
+        menuBtn.addEventListener('click', () => {
+            sidebar.classList.remove('-translate-x-full');
+            overlay.classList.remove('hidden');
+        });
+
+        overlay.addEventListener('click', () => {
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        });
+
+        function toggleDropdown(id, chevronId) {
+            const dropdown = document.getElementById(id);
+            const chevron = document.getElementById(chevronId);
+            dropdown.classList.toggle('hidden');
+            chevron.classList.toggle('rotate-180');
+        }
+    </script>
+    <script>
+        feather.replace();
+        const acompletedSteps = { 1: false, 2: false };
+        const inputsStep1 = document.querySelectorAll('#step1 input');
+        let selectedGender = null;
+
+        // Input styling
+        document.querySelectorAll('.input-field').forEach(el => {
+            el.classList.add('w-full', 'rounded', 'px-4', 'py-3', 'bg-[#FAFAFA]', 'placeholder:text-[#888888]');
+        });
+
+        // Step Navigation
+        function validateStep1() {
+            let valid = true;
+            inputsStep1.forEach(input => {
+                if (!input.value.trim()) {
+                    input.classList.add('border', 'border-red-500');
+                    valid = false;
+                } else {
+                    input.classList.remove('border', 'border-red-500');
+                }
+            });
+            if (!valid) alert('Please fill all fields.');
+            return valid;
+        }
+
+        function nextStep(step) {
+            // Step 2 should only be accessible if Step 1 is complete
+            if (step === 2 && !validateStep1()) return;
+            if (step === 3 && !completedSteps[2]) {
+                alert('⚠️ Please complete Step 2 before continuing.');
+                return;
+            }
+
+            // Hide all steps
+            document.querySelectorAll('.step').forEach(el => el.classList.add('hidden'));
+            document.getElementById('step' + step).classList.remove('hidden');
+
+            // Reset all indicators to gray
+            document.querySelectorAll('[id$="Indicator"]').forEach(el => {
+                el.classList.remove('border-black', 'text-black');
+                el.classList.add('border-gray-300', 'text-gray-400');
+            });
+
+            // Make only the current one black
+            const current = document.getElementById('step' + step + 'Indicator');
+            current.classList.remove('border-gray-300', 'text-gray-400');
+            current.classList.add('border-black', 'text-black');
+        }
+
+
+        // Step 2 gender selection
+        const genderCards = document.querySelectorAll('.gender-card');
+        genderCards.forEach(card => {
+            card.classList.add('relative', 'rounded-md', 'p-6', 'text-center', 'cursor-pointer', 'shadow-md');
+            card.addEventListener('click', () => {
+                genderCards.forEach(c => {
+                    c.classList.remove('border-blue-500', 'bg-blue-50');
+                    c.querySelector('.checkmark').classList.add('hidden');
+                    // Reset icon color
+                    c.querySelectorAll('i').forEach(icon => icon.classList.remove('text-[#55A7DA]'));
+                    c.querySelectorAll('i').forEach(icon => icon.classList.add('text-gray-600'));
+                });
+
+                // Highlight selected card
+                card.classList.add();
+                card.querySelector('.checkmark').classList.remove('hidden');
+
+                // Make icon(s) blue
+                card.querySelectorAll('i').forEach(icon => {
+                    icon.classList.remove('text-gray-600');
+                    icon.classList.add('text-[#55A7DA]');
+                });
+
+                selectedGender = card.dataset.gender;
+            });
+        });
+
+        function saveStep2() {
+            if (!selectedGender) {
+                alert('Please select a stitch type.');
+                return;
+            }
+            completedSteps[2] = true;
+            nextStep(3);
+        }
+
+        // Step indicator clicks
+        document.getElementById('step1Indicator').addEventListener('click', () => nextStep(1));
+        document.getElementById('step2Indicator').addEventListener('click', () => {
+            if (!completedSteps[1] && !validateStep1()) return;
+            completedSteps[1] = true;
+            nextStep(2);
+        });
+        document.getElementById('step3Indicator').addEventListener('click', () => {
+            if (!completedSteps[2]) return alert('Complete Step 2 first.');
+            nextStep(3);
+        });
+    </script>
+
+    <script>
+        function validateStep1() {
+            // Select all required inputs in Step 1
+            const inputs = document.querySelectorAll('#step1 input[type="text"]');
+            let allFilled = true;
+
+            inputs.forEach(input => {
+                if (input.value.trim() === '') {
+                    allFilled = false;
+                    // highlight empty fields
+                    input.classList.add('border-red-500');
+                } else {
+                    input.classList.remove('border-red-500');
+                }
+            });
+
+            // If not all fields filled, show alert
+            if (!allFilled) {
+                alert('Please fill out all fields before proceeding.');
+                return false;
+            }
+            return true;
+        }
+
+        function nextStep(step) {
+            // Add validation only for Step 1
+            if (step === 2 && !validateStep1()) {
+                return; // Stop here if validation fails
+            }
+
+            // Hide all steps
+            document.querySelectorAll('.step').forEach(el => el.classList.add('hidden'));
+
+            // Show current step
+            document.getElementById('step' + step).classList.remove('hidden');
+
+            // Update indicators
+            document.querySelectorAll('[id$="Indicator"]').forEach(el => {
+                el.classList.remove('border-black', 'text-black');
+                el.classList.add('border-gray-300', 'text-gray-400');
+            });
+
+            // Highlight all completed steps up to current one
+            for (let i = 1; i <= step; i++) {
+                const indicator = document.getElementById('step' + i + 'Indicator');
+                indicator.classList.remove('border-gray-300', 'text-gray-400');
+                indicator.classList.add('border-black', 'text-black');
+            }
+        }
+
+        // Enable clicking directly on step indicators
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById('step1Indicator').addEventListener('click', () => nextStep(1));
+            document.getElementById('step2Indicator').addEventListener('click', () => nextStep(2));
+            document.getElementById('step3Indicator').addEventListener('click', () => nextStep(3));
+        });
+    </script>
+
+    <script>
+        let completedSteps = { 1: false, 2: false, 3: false };
+
+        // Validate Step 1
+        function validateStep1() {
+            const inputs = document.querySelectorAll('#step1 input[type="text"]');
+            let allFilled = true;
+
+            inputs.forEach(input => {
+                if (input.value.trim() === '') {
+                    allFilled = false;
+                    input.classList.add('border-red-500');
+                } else {
+                    input.classList.remove('border-red-500');
+                }
+            });
+
+            if (!allFilled) {
+                alert('⚠️ Please fill out all required fields before continuing.');
+                return false;
+            }
+
+            completedSteps[1] = true; // Mark step 1 as complete
+            return true;
+        }
+
+        function nextStep(step) {
+            // Step 2 should only be accessible if Step 1 is complete
+            if (step === 2 && !validateStep1()) return;
+            if (step === 3 && !completedSteps[2]) {
+                alert('⚠️ Please complete Step 2 before continuing.');
+                return;
+            }
+
+            // Hide all steps
+            document.querySelectorAll('.step').forEach(el => el.classList.add('hidden'));
+            document.getElementById('step' + step).classList.remove('hidden');
+
+            // Update indicators
+            document.querySelectorAll('[id$="Indicator"]').forEach(el => {
+                el.classList.remove('border-black', 'text-black');
+                el.classList.add('border-gray-300', 'text-gray-400');
+            });
+
+            // Highlight all completed steps up to current one
+            for (let i = 1; i <= step; i++) {
+                const indicator = document.getElementById('step' + i + 'Indicator');
+                indicator.classList.remove('border-gray-300', 'text-gray-400');
+                indicator.classList.add('border-black', 'text-black');
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // Disable clicking indicators unless allowed
+            document.getElementById('step1Indicator').addEventListener('click', () => nextStep(1));
+
+            document.getElementById('step2Indicator').addEventListener('click', () => {
+                if (!completedSteps[1]) {
+                    alert('⚠️ Please complete Step 1 first.');
+                    return;
+                }
+                nextStep(2);
+            });
+
+            document.getElementById('step3Indicator').addEventListener('click', () => {
+                if (!completedSteps[2]) {
+                    alert('⚠️ Please complete Step 2 first.');
+                    return;
+                }
+                nextStep(3);
+            });
+        });
+    </script>
+
+    <!-- JavaScript -->
+    <script>
+        // Upload Logo (Single File)
+        const logoBox = document.getElementById("logoUploadBox");
+        const logoInput = document.getElementById("logoInput");
+        const logoPreview = document.getElementById("logoPreview");
+
+        logoBox.addEventListener("click", () => logoInput.click());
+        logoInput.addEventListener("change", handleLogoUpload);
+
+        function handleLogoUpload() {
+            const file = logoInput.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    logoPreview.innerHTML = `
+            <div class="relative w-20 h-20">
+              <img src="${e.target.result}" class="w-full h-full object-cover rounded-md" />
+              <button onclick="removeLogo()" class="absolute -top-1 -right-1 bg-white border text-gray-600 rounded-full text-xs w-5 h-5 flex items-center justify-center hover:bg-gray-100">×</button>
+            </div>
+          `;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function removeLogo() {
+            logoPreview.innerHTML = "";
+            logoInput.value = "";
+        }
+
+        // Upload Store Images (Multiple Files)
+        const storeBox = document.getElementById("storeUploadBox");
+        const storeInput = document.getElementById("storeInput");
+        const storePreview = document.getElementById("storePreview");
+
+        storeBox.addEventListener("click", () => storeInput.click());
+        storeInput.addEventListener("change", handleStoreUpload);
+
+        function handleStoreUpload() {
+            storePreview.innerHTML = "";
+            Array.from(storeInput.files).forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const div = document.createElement("div");
+                    div.classList.add("relative", "w-16", "h-16");
+                    div.innerHTML = `
+            <img src="${e.target.result}" class="w-full h-full object-cover rounded-md" />
+            <button onclick="removeStoreImage(${index})" class="absolute -top-1 -right-1 bg-white border text-gray-600 rounded-full text-xs w-5 h-5 flex items-center justify-center hover:bg-gray-100">×</button>
+          `;
+                    storePreview.appendChild(div);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function removeStoreImage(index) {
+            const dt = new DataTransfer();
+            const files = Array.from(storeInput.files).filter((_, i) => i !== index);
+            files.forEach((file) => dt.items.add(file));
+            storeInput.files = dt.files;
+            handleStoreUpload();
+        }
+    </script>
+
+    <!-- step 3 upload  -->
+    <script>
+        const mensTab = document.getElementById("mensTab");
+        const womensTab = document.getElementById("womensTab");
+        const mensGallery = document.getElementById("mensGallery");
+        const womensGallery = document.getElementById("womensGallery");
+        const fileUpload = document.getElementById("fileUpload");
+
+        let activeTab = "mens";
+        let mensFiles = [];
+        let womensFiles = [];
+
+        // Tab switching
+        mensTab.addEventListener("click", () => switchTab("mens"));
+        womensTab.addEventListener("click", () => switchTab("womens"));
+
+        function switchTab(tab) {
+            activeTab = tab;
+
+            // Update tab styles
+            if (tab === "mens") {
+                mensTab.classList.add("text-blue-500", "border-blue-500");
+                mensTab.classList.remove("text-gray-500", "border-transparent");
+                womensTab.classList.remove("text-blue-500", "border-blue-500");
+                womensTab.classList.add("text-gray-500", "border-transparent");
+
+                mensGallery.classList.remove("hidden");
+                womensGallery.classList.add("hidden");
+            } else {
+                womensTab.classList.add("text-blue-500", "border-blue-500");
+                womensTab.classList.remove("text-gray-500", "border-transparent");
+                mensTab.classList.remove("text-blue-500", "border-blue-500");
+                mensTab.classList.add("text-gray-500", "border-transparent");
+
+                womensGallery.classList.remove("hidden");
+                mensGallery.classList.add("hidden");
+            }
+        }
+
+        // Handle file upload
+        fileUpload.addEventListener("change", (e) => {
+            const files = Array.from(e.target.files);
+            if (activeTab === "mens") {
+                mensFiles.push(...files);
+                renderGallery(mensFiles, mensGallery, "mens");
+            } else {
+                womensFiles.push(...files);
+                renderGallery(womensFiles, womensGallery, "womens");
+            }
+            fileUpload.value = "";
+        });
+
+        // Render gallery with delete icons
+        function renderGallery(files, galleryElement, type) {
+            galleryElement.innerHTML = "";
+            files.forEach((file, index) => {
+                const fileURL = URL.createObjectURL(file);
+                const isVideo = file.type.startsWith("video/");
+                const wrapper = document.createElement("div");
+                wrapper.className = "relative group";
+
+                const media = document.createElement(isVideo ? "video" : "img");
+                media.src = fileURL;
+                media.className = "w-full h-48 object-cover rounded-md";
+                if (isVideo) media.controls = true;
+
+                const deleteBtn = document.createElement("button");
+                deleteBtn.innerHTML = '<i class="fa-solid fa-times"></i>';
+                deleteBtn.className =
+                    "absolute top-1 right-1 bg-red-500 text-white text-xs rounded-full p-1 opacity-0 group-hover:opacity-100 transition";
+
+                deleteBtn.addEventListener("click", () => {
+                    if (type === "mens") {
+                        mensFiles.splice(index, 1);
+                        renderGallery(mensFiles, mensGallery, "mens");
+                    } else {
+                        womensFiles.splice(index, 1);
+                        renderGallery(womensFiles, womensGallery, "womens");
+                    }
+                });
+
+                wrapper.appendChild(media);
+                wrapper.appendChild(deleteBtn);
+                galleryElement.appendChild(wrapper);
+            });
+        }
+    </script>
+</body>
+
+</html>

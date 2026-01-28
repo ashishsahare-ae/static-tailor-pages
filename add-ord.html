@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tailor's Pro Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+</head>
+
+<body class="flex flex-col md:flex-row relative font-['Lato'] min-h-screen">
+   
+  <!-- Overlay -->
+  <div id="overlay" class="fixed inset-0 bg-opacity-50 hidden z-40 md:hidden"></div>
+
+  <!-- Sidebar -->
+  <div id="sidebar"
+    class="bg-[#55A7DA] w-64 min-h-screen p-5 text-white fixed md:relative md:translate-x-0 -translate-x-full transition-transform duration-300 ease-in-out z-50 flex-shrink-0">
+    <div class="flex items-center justify-center mb-10 mt-10">
+      <img src="images/logo-main.png" class="w-full max-w-[130px] object-contain" alt="Logo" />
+    </div>
+
+    <nav class="space-y-2 pt-5">
+      <a href="#" class="pl-5 flex items-center space-x-3 relative p-2 font-semibold">
+        <span class="absolute left-0 top-0 h-full w-1 bg-white"></span>
+        <i data-feather="grid"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <!-- Orders -->
+      <div class="relative">
+        <button onclick="toggleDropdown('ordersDropdown','ordersChevron')"
+          class="pl-5 flex items-center space-x-2 p-2 w-full text-left text-white/60 hover:text-white relative group">
+          <span
+            class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+          <i data-feather="shopping-cart"></i>
+          <span>All Orders</span>
+          <i class="fa fa-caret-down ml-auto transition-transform" id="ordersChevron"></i>
+        </button>
+        <div id="ordersDropdown" class="ml-8 mt-1 hidden space-y-1">
+          <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Pending Orders</a>
+          <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Completed Orders</a>
+          <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Cancelled Orders</a>
+        </div>
+      </div>
+
+      <!-- Gallery -->
+      <div class="relative">
+        <button onclick="toggleDropdown('galleryDropdown','galleryChevron')"
+          class="pl-5 flex items-center space-x-2 p-2 w-full text-left text-white/60 hover:text-white relative group">
+          <span
+            class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+          <i data-feather="image"></i>
+          <span>My Gallery</span>
+          <i class="fa fa-caret-down ml-auto transition-transform" id="galleryChevron"></i>
+        </button>
+        <div id="galleryDropdown" class="ml-8 mt-1 hidden space-y-1">
+          <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Photos</a>
+          <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Videos</a>
+          <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Documents</a>
+        </div>
+      </div>
+
+      <!-- Other Links -->
+      <a href="#" class="pl-5 flex items-center space-x-3 relative p-2 text-white/60 hover:text-white group">
+        <span
+          class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+        <i data-feather="users"></i>
+        <span>My Workers</span>
+      </a>
+      <a href="#" class="pl-5 flex items-center space-x-3 relative p-2 text-white/60 hover:text-white group">
+        <span
+          class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+        <i class="fa-solid fa-wallet text-[20px]"></i>
+        <span>My Wallet</span>
+      </a>
+      <a href="#" class="pl-5 flex items-center space-x-3 relative p-2 text-white/60 hover:text-white group">
+        <span
+          class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+        <i data-feather="home"></i>
+        <span>Stores</span>
+      </a>
+      <a href="#" class="pl-5 flex items-center space-x-3 relative p-2 text-white/60 hover:text-white group">
+        <span
+          class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+        <i data-feather="settings"></i>
+        <span>Settings</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <div class="flex-1 ml-0 p-4 sm:p-6 bg-white transition-all duration-300 ease-in-out overflow-hidden">
+    <!-- Header -->
+    <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+      <div class="flex items-center space-x-3">
+        <button id="menuBtn" class="md:hidden p-2 bg-[#55A7DA] text-white rounded-lg focus:ring focus:ring-blue-300">
+          <i data-feather="menu"></i>
+        </button>
+        <div class="flex items-center gap-3 sm:gap-6">
+          <img src="images/tailor.png" alt="Tailor" class="w-12 h-12 sm:w-auto object-contain" />
+          <h1 class="text-[16px] sm:text-[18px] font-400 font-['InriaSerif']">The Tailor Shop</h1>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2 sm:gap-3 lg:justify-end justify-start">
+        <button
+          class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-gray-100 rounded-lg hover:bg-[#55A7DA] hover:text-white transition duration-200">
+          <i data-feather="file-text" class="w-5 h-5"></i><span>Create Order</span>
+        </button>
+        <button
+          class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-gray-100 rounded-lg hover:bg-[#55A7DA] hover:text-white transition duration-200">
+          <i data-feather="user-plus" class="w-5 h-5"></i><span>Create Customer</span>
+        </button>
+        <button
+          class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-gray-100 rounded-lg hover:bg-[#55A7DA] hover:text-white transition duration-200">
+          <i data-feather="shopping-bag" class="w-5 h-5"></i><span>Add New Store</span>
+        </button>
+        <button class="p-3 bg-[#55A7DA] text-white rounded-lg hover:bg-gray-600 shadow-sm transition duration-200">
+          <i data-feather="log-out" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!--  BUSINESS INFO + ADD BANK FORM START  -->
+    <div class="flex flex-col items-center w-full text-gray-700">
+      <h2 class="text-lg font-semibold text-center mb-6 font-['InriaSerif']">Business Info</h2>
+
+      <div class="w-full max-w-6xl bg-white rounded-lg p-4">
+        <div class="flex items-center justify-between mb-3">
+          <label class="text-[16px] font-[600] text-gray-600">Do you want GST included in your bills?</label>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" value="" class="sr-only peer">
+            <div
+              class="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-500">
+            </div>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input type="text" placeholder="Business Name (as per GST)"
+            class="col-span-2 border border-gray-200 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#E2E2E2]">
+          <input type="text" placeholder="GST Number (15 digit gst number)"
+            class="border border-gray-200 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#E2E2E2]">
+          <div class="flex items-center bg-white border border-gray-200 rounded-md overflow-hidden">
+            <!-- Label -->
+            <div class="flex-1 px-4 py-2">
+              <p class="text-gray-400">GST Percentages (%)</p>
+            </div>
+
+            <!-- Value (Input Field) -->
+            <div class="px-6 py-3 border-l border-gray-200 bg-gray-50 text-right">
+              <input type="text" value="18.00%" placeholder="18.00%"
+                class="text-gray-400 font-semibold bg-gray-50 border-none focus:outline-none text-start w-24" />
+            </div>
+          </div>
+
+          <input type="url" placeholder="Website URL"
+            class="col-span-2 border border-gray-200 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#E2E2E2]">
+          <input type="text" placeholder="Instagram ID"
+            class="border border-gray-200 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#E2E2E2]">
+          <input type="text" placeholder="Facebook ID"
+            class="border border-gray-200 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#E2E2E2]">
+        </div>
+      </div>
+
+      <h2 class="text-lg font-semibold text-center mt-10 mb-6 font-['InriaSerif']">Add Bank</h2>
+
+      <div class="w-full max-w-6xl bg-white rounded-lg p-4">
+        <div class="mb-4">
+          <label class="text-[16px] font-[600] font-medium text-gray-600 block mb-1">Your UPI</label>
+          <input type="text" placeholder="UPI ID"
+            class="w-full border border-gray-200 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#E2E2E2]">
+        </div>
+
+        <div class="mt-6">
+          <label class="text-[16px] font-[600] font-medium text-gray-600 block mb-2">Your Bank Details</label>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input type="text" placeholder="Account Holder"
+              class="border border-gray-200 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#E2E2E2]">
+            <input type="text" placeholder="Bank Name"
+              class="border border-gray-200 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#E2E2E2]">
+            <input type="text" placeholder="A/C Number"
+              class="border border-gray-200 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#E2E2E2]">
+            <input type="text" placeholder="IFSC Code"
+              class="border border-gray-200 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#E2E2E2]">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between mt-6">
+          <label class="text-[16px] font-[600] font-medium text-gray-600">Attach QR Code</label>
+          <label
+            class="flex items-center justify-center w-10 h-10 text-[#55A7DA] bg-[#FAFAFA] shadow-md rounded-md cursor-pointer hover:bg-[#55A7DAA3] transition">
+            <i class="fa-solid fa-qrcode"></i>
+            <input type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <button class="mt-10 px-6 py-2 bg-[#55A7DA] text-white rounded-full shadow-md hover:shadow-lg transition">
+        All Stitched Up
+      </button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    feather.replace();
+
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+
+    menuBtn.addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full');
+      overlay.classList.remove('hidden');
+    });
+
+    overlay.addEventListener('click', () => {
+      sidebar.classList.add('-translate-x-full');
+      overlay.classList.add('hidden');
+    });
+
+    function toggleDropdown(id, chevronId) {
+      const dropdown = document.getElementById(id);
+      const chevron = document.getElementById(chevronId);
+      dropdown.classList.toggle('hidden');
+      chevron.classList.toggle('rotate-180');
+    }
+  </script>
+   
+</body>
+
+</html>

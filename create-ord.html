@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tailor's Pro Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body class="flex flex-col md:flex-row relative font-[Lato] min-h-screen">
+
+    <!-- Overlay -->
+    <div id="overlay" class="fixed inset-0 bg-opacity-50 hidden z-40 md:hidden"></div>
+
+    <!-- Sidebar -->
+    <div id="sidebar"
+        class="bg-[#55A7DA] w-64 min-h-screen p-5 text-white fixed md:relative md:translate-x-0 -translate-x-full transition-transform duration-300 ease-in-out z-50 flex-shrink-0">
+        <div class="flex items-center justify-center mb-10 mt-10">
+            <img src="images/logo-main.png" class="w-full max-w-[130px] object-contain" alt="Logo" />
+        </div>
+
+        <nav class="space-y-2 pt-5">
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-2 font-semibold">
+                <span class="absolute left-0 top-0 h-full w-1 bg-white"></span>
+                <i data-feather="grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <!-- Orders -->
+            <div class="relative">
+                <button onclick="toggleDropdown('ordersDropdown','ordersChevron')"
+                    class="pl-5 flex items-center space-x-2 p-2 w-full text-left text-white/60 hover:text-white relative group">
+                    <span
+                        class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                    <i data-feather="shopping-cart"></i>
+                    <span>All Orders</span>
+                    <i class="fa fa-caret-down ml-auto transition-transform" id="ordersChevron"></i>
+                </button>
+                <div id="ordersDropdown" class="ml-8 mt-1 hidden space-y-1">
+                    <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Pending Orders</a>
+                    <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Completed Orders</a>
+                    <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Cancelled Orders</a>
+                </div>
+            </div>
+
+            <!-- Gallery -->
+            <div class="relative">
+                <button onclick="toggleDropdown('galleryDropdown','galleryChevron')"
+                    class="pl-5 flex items-center space-x-2 p-2 w-full text-left text-white/60 hover:text-white relative group">
+                    <span
+                        class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                    <i data-feather="image"></i>
+                    <span>My Gallery</span>
+                    <i class="fa fa-caret-down ml-auto transition-transform" id="galleryChevron"></i>
+                </button>
+                <div id="galleryDropdown" class="ml-8 mt-1 hidden space-y-1">
+                    <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Photos</a>
+                    <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Videos</a>
+                    <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Documents</a>
+                </div>
+            </div>
+
+            <!-- Other Links -->
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-2 text-white/60 hover:text-white group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i data-feather="users"></i>
+                <span>My Workers</span>
+            </a>
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-2 text-white/60 hover:text-white group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i class="fa-solid fa-wallet text-[20px]"></i>
+                <span>My Wallet</span>
+            </a>
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-2 text-white/60 hover:text-white group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i data-feather="home"></i>
+                <span>Stores</span>
+            </a>
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-2 text-white/60 hover:text-white group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i data-feather="settings"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div
+        class="flex-1 ml-0 p-4 sm:p-6 bg-white transition-all duration-300 ease-in-out font-['InriaSerif'] overflow-hidden">
+
+        <!-- Header -->
+        <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+            <div class="flex items-center space-x-3">
+                <button id="menuBtn"
+                    class="md:hidden p-2 bg-[#55A7DA] text-white rounded-lg focus:ring focus:ring-blue-300">
+                    <i data-feather="menu"></i>
+                </button>
+                <div class="flex items-center gap-3 sm:gap-6">
+                    <img src="images/tailor.png" alt="Tailor" class="w-12 h-12 sm:w-auto object-contain" />
+                    <h1 class="text-[16px] sm:text-[18px] font-400 font-['InriaSerif']">The Tailor Shop</h1>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 sm:gap-3 lg:justify-end justify-start">
+                <button
+                    class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-gray-100 rounded-lg  hover:bg-[#55A7DA] hover:text-white transition duration-200">
+                    <i data-feather="file-text" class="w-5 h-5"></i><span>Create Order</span>
+                </button>
+                <button
+                    class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-gray-100 rounded-lg  hover:bg-[#55A7DA] hover:text-white transition duration-200">
+                    <i data-feather="user-plus" class="w-5 h-5"></i><span>Create Customer</span>
+                </button>
+                <button
+                    class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-gray-100 rounded-lg  hover:bg-[#55A7DA] hover:text-white transition duration-200">
+                    <i data-feather="shopping-bag" class="w-5 h-5"></i><span>Add New Store</span>
+                </button>
+                <button
+                    class="p-3 bg-[#55A7DA] text-white rounded-lg hover:bg-gray-600 shadow-sm transition duration-200">
+                    <i data-feather="log-out" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="max-w-6xl mx-auto items-center flex lg:flex-nowrap flex-wrap justify-between mt-8 mb-8">
+            <h2 class="text-[22px] font-semibold text-gray-700">Create Order</h2>
+
+            <div class="flex gap-5 lg:mt-0 mt-3">
+                <button
+                    class="text-[#000000] text-[16px] hover:text-gray-600 lg:px-6 px-3 py-2 transition font-medium border border-[#000000] rounded-full">
+                    + Add Member
+                </button>
+                <button
+                    class="text-[#000000] text-[16px] hover:text-gray-600 lg:px-6 px-3 py-2 transition font-medium border border-[#000000] rounded-full">
+                    + Add Item
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="max-w-6xl mx-auto bg-white shadow-sm rounded-lg lg:p-10 p-3">
+            <!-- Phone Number -->
+             
+            <label class="block text-[18px] font-medium text-gray-700 mb-2">Phone Number</label>
+
+            <div class="flex w-full gap-2">
+
+                <div class="relative lg:w-1/12 w-4/12">
+                    <select
+                        class="shadow-md rounded-lg lg:px-3 px-4 py-2 font-['Lato'] text-[#55A7DA] font-bold appearance-none w-full">
+                        <option>+91</option>
+                        <option>+1</option>
+                        <option>+44</option>
+                    </select>
+                    <i class="fa fa-caret-down text-[#55A7DA] absolute right-3 top-3 pointer-events-none"></i>
+                </div>
+                <div class="lg:w-11/12 w-8/12">
+                    <input type="text" placeholder="+00 0000 00000"
+                        class="flex-1 font-['Lato'] shadow-md w-full rounded-lg px-3 py-2 text-gray-700 focus:outline-none" />
+                </div>
+            </div>
+
+            <!-- Customer Name -->
+            <div class="mb-5 mt-3">
+                <label class="block text-[18px] font-medium text-gray-700 mb-2">Customer Name</label>
+                <input type="text" placeholder="Type Here..."
+                    class="w-full shadow-md rounded-lg font-['Lato']  px-3 py-2 text-gray-700 focus:outline-none" />
+            </div>
+
+            <!-- Select Member -->
+            <div class="mb-5">
+                <div class="flex justify-between items-center mb-3">
+                    <label class="block text-[18px] font-medium text-gray-700 mb-2">Select Member</label>
+                    <button class="text-[16px] text-[#000000] hover:text-[#55A7DA] hover:underline font-['Lato'] ">+ Add
+                        New Member</button>
+                </div>
+                <div class="relative">
+                    <select class="w-full shadow-md font-['Lato'] rounded-lg px-3 py-2 text-gray-700 appearance-none">
+                        <option>Nick Smith</option>
+                        <option>John Doe</option>
+                        <option>Jane Doe</option>
+                    </select>
+                    <i class="fa fa-caret-down text-[#55A7DA] absolute right-3 top-3 pointer-events-none"></i>
+                </div>
+            </div>
+
+            <!-- Stitch For -->
+            <div class="mb-5">
+                <label class="block text-[18px] font-medium text-gray-700 mb-2">Stitch For</label>
+                <div class="grid grid-cols-2 gap-4" id="genderOptions">
+                    <div data-gender="male"
+                        class="gender-option flex flex-col items-center justify-center shadow-md rounded-lg py-6 cursor-pointer hover:border-sky-500 transition">
+                        <i
+                            class="fa fa-male text-4xl bg-[#fff] text-[#000000] rounded-full border border-[#EEEEEE] !p-[10px] !w-[58px] !h-[58px] mb-2"></i>
+                        <span class="mt-2 font-medium text-gray-700">Male</span>
+                    </div>
+                    <div data-gender="female"
+                        class="gender-option flex flex-col items-center justify-center shadow-md rounded-lg py-6 cursor-pointer hover:border-sky-500 transition">
+                        <i
+                            class="fa fa-female text-4xl bg-[#fff] text-[#000000] rounded-full border border-[#EEEEEE] !p-[10px] !w-[58px] !h-[58px] mb-2"></i>
+                        <span class="mt-2 font-medium text-gray-700">Female</span>
+                    </div>
+                </div>
+
+                <!-- Select Item -->
+                <div>
+                    <label class="block text-[18px] font-medium text-gray-700 mb-2 mt-3">Select Item</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 gap-5" id="itemGrid">
+                        <!-- Item Card Template -->
+                        <div data-item="Shirt"
+                            class="item-card rounded-lg overflow-hidden hover:shadow-md transition p-3 flex flex-col items-center cursor-pointer">
+                            <img src="images/shirts.png" alt="Shirt" class="h-28 object-contain mb-2" />
+                            <button class="bg-[#55A7DA] text-white w-full  py-1 rounded text-[18px]">Shirt</button>
+                        </div>
+                        <div data-item="Jeans"
+                            class="item-card rounded-lg overflow-hidden hover:shadow-md transition p-3 flex flex-col items-center cursor-pointer">
+                            <img src="images/jeans.png" alt="Jeans" class="h-28 object-contain mb-2" />
+                            <button class="bg-[#55A7DA] text-white w-full  py-1 rounded text-[18px]">Jeans</button>
+                        </div>
+                        <div data-item="Shirt"
+                            class="item-card rounded-lg overflow-hidden hover:shadow-md transition p-3 flex flex-col items-center cursor-pointer">
+                            <img src="images/shirts.png" alt="Shirt" class="h-28 object-contain mb-2" />
+                            <button class="bg-[#55A7DA] text-white w-full  py-1 rounded text-[18px]">Shirt</button>
+                        </div>
+                        <div data-item="Jeans"
+                            class="item-card rounded-lg overflow-hidden hover:shadow-md transition p-3 flex flex-col items-center cursor-pointer">
+                            <img src="images/jeans.png" alt="Jeans" class="h-28 object-contain mb-2" />
+                            <button class="bg-[#55A7DA] text-white w-full  py-1 rounded text-[18px]">Jeans</button>
+                        </div>
+                        <div data-item="Shirt"
+                            class="item-card rounded-lg overflow-hidden hover:shadow-md transition p-3 flex flex-col items-center cursor-pointer">
+                            <img src="images/shirts.png" alt="Shirt" class="h-28 object-contain mb-2" />
+                            <button class="bg-[#55A7DA] text-white w-full  py-1 rounded text-[18px]">Shirt</button>
+                        </div>
+                        <div data-item="Jeans"
+                            class="item-card rounded-lg overflow-hidden hover:shadow-md transition p-3 flex flex-col items-center cursor-pointer">
+                            <img src="images/jeans.png" alt="Jeans" class="h-28 object-contain mb-2" />
+                            <button class="bg-[#55A7DA] text-white w-full  py-1 rounded text-[18px]">Jeans</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:p-8 p-3 rounded-xl">
+                    <h2 class="text-[18px] font-medium text-gray-700 mb-4">Select Item Type</h2>
+                    <!-- Select Item Type -->
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div
+                            class="type-card flex flex-col items-center justify-center  shadow-md rounded-lg py-6 cursor-pointer relative">
+                            <img src="images/sewing.png"
+                                class="w-10 h-10     mb-2 rounded-full shadow-md !p-[10px] !w-[58px] !h-[58px]" alt="">
+                            <span class="font-[600] text-gray-700 font-['Lato']">Stitching</span>
+                            <div class="absolute top-2 right-2 text-sky-500 check-icon">
+                                <i class="fa-solid fa-circle-check text-[#55A7DA] text-xl"></i>
+                            </div>
+                        </div>
+                        <div
+                            class="type-card flex flex-col items-center justify-center  shadow-md rounded-lg py-6 cursor-pointer">
+                            <img src="images/trousers.png" class="w-10 h-10 mb-2" alt="">
+                            <span class="font-[600] text-gray-700 font-['Lato']">Alteration</span>
+                        </div>
+                    </div>
+
+                    <!-- Measurement Section -->
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-2 flex-wrap gap-2">
+                            <label class="text-[20px] font-medium text-gray-700">Measurement</label>
+                            <div class="flex items-center space-x-4 text-[18px]">
+                                <p class="text-[#55A7DA] text-[16px] font-['Lato'] hover:text-[#55A7DA] hover:underline">+Add
+                                    Measurement</p>
+                                <div class="relative">
+                                    <select
+                                        class="shadow-md rounded px-2 py-1 text-[18px] font-['Lato'] text-gray-700 appearance-none">
+                                        <option>Inches</option>
+                                        <option>Centimeters</option>
+                                    </select>
+                                    <i
+                                        class="fa fa-caret-down text-gray-500 absolute right-3 top-[10px] pointer-events-none"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-3">
+                            <div
+                                class="measure-card shadow-xl rounded-lg flex items-center justify-center py-4 text-gray-400 bg-gray-50 cursor-pointer hover:border-sky-500">
+                                <img src="images/neck.png" />
+                                <div class="flex-1 pl-5">
+                                    <input type="text" placeholder="Neck Circumference"
+                                        class="w-full max-w-[150px]  border-b  border-gray-400 focus:outline-none focus:border-gray-500  text-[18px] placeholder-gray-400 bg-transparent" />
+                                </div>
+
+                            </div>
+                            <div
+                                class="measure-card shadow-xl rounded-lg flex items-center justify-center py-4 text-gray-400 bg-gray-50 cursor-pointer hover:border-sky-500">
+                                <img src="images/shoulder.png" />
+                                <div class="flex-1 pl-5">
+                                    <input type="text" placeholder="Shoulder Circumference"
+                                        class="w-full max-w-[150px]  border-b  border-gray-400 focus:outline-none focus:border-gray-500  text-[18px] placeholder-gray-400 bg-transparent" />
+                                </div>
+                            </div>
+                            <div
+                                class="measure-card shadow-xl rounded-lg flex items-center justify-center py-4 text-gray-400 bg-gray-50 cursor-pointer hover:border-sky-500">
+                                <img src="images/chest.png" />
+                                <div class="flex-1 pl-5">
+                                    <input type="text" placeholder="Chest Circumference"
+                                        class="w-full max-w-[150px]  border-b  border-gray-400 focus:outline-none focus:border-gray-500  text-[18px] placeholder-gray-400 bg-transparent" />
+                                </div>
+                            </div>
+                            <div
+                                class="measure-card shadow-xl rounded-lg flex items-center justify-center py-4 text-gray-400 bg-gray-50 cursor-pointer hover:border-sky-500">
+                                <img src="images/shirt.png" />
+                                <div class="flex-1 pl-5">
+                                    <input type="text" placeholder="Shirt Length"
+                                        class="w-full max-w-[150px]  border-b  border-gray-400 focus:outline-none focus:border-gray-500  text-[18px] placeholder-gray-400 bg-transparent" />
+                                </div>
+                            </div>
+                            <div
+                                class="measure-card shadow-xl rounded-lg flex items-center justify-center py-4 text-gray-400 bg-gray-50 cursor-pointer hover:border-sky-500">
+                                <img src="images/bie.png" />
+                                <div class="flex-1 pl-5">
+                                    <input type="text" placeholder="Bicep Circumference"
+                                        class="w-full max-w-[150px]  border-b  border-gray-400 focus:outline-none focus:border-gray-500  text-[18px] placeholder-gray-400 bg-transparent" />
+                                </div>
+                            </div>
+                            <div
+                                class="measure-card shadow-xl rounded-lg flex items-center justify-center py-4 text-gray-400 bg-gray-50 cursor-pointer hover:border-sky-500">
+                                <img src="images/sleeve.png" />
+                                <div class="flex-1 pl-5">
+                                    <input type="text" placeholder="Sleeve Circumference"
+                                        class="w-full max-w-[150px]  border-b  border-gray-400 focus:outline-none focus:border-gray-500  text-[18px] placeholder-gray-400 bg-transparent" />
+                                </div>
+                            </div>
+                            <div
+                                class="measure-card shadow-xl rounded-lg flex items-center justify-center py-4 text-gray-400 bg-gray-50 cursor-pointer hover:border-sky-500">
+                                <img src="images/elbow.png" />
+                                <div class="flex-1 pl-5">
+                                    <input type="text" placeholder="Elbow Circumference"
+                                        class="w-full max-w-[150px]  border-b  border-gray-400 focus:outline-none focus:border-gray-500  text-[18px] placeholder-gray-400 bg-transparent" />
+                                </div>
+                            </div>
+                            <div
+                                class="measure-card shadow-xl rounded-lg flex items-center justify-center py-4 text-gray-400 bg-gray-50 cursor-pointer hover:border-sky-500">
+                                <img src="images/scye.png" />
+                                <div class="flex-1 pl-5">
+                                    <input type="text" placeholder="Scye"
+                                        class="w-full max-w-[150px]  border-b  border-gray-400 focus:outline-none focus:border-gray-500  text-[18px] placeholder-gray-400 bg-transparent" />
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2 mt-3 mb-3 text-[16px] font-['Lato']">
+                                <input type="checkbox" id="measureCheck" class="w-4 h-4 border-gray-300">
+                                <label for="measureCheck" class="text-gray-700">Measurement Dress Given By
+                                    Customer</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stitching Charges -->
+                    <div class="mb-6">
+                        <label class="block text-[18px] font-medium text-gray-700 mb-2">Stitching Charges</label>
+                        <input type="text" value="0.00"
+                            class="w-full shadow-md rounded-lg px-3 py-2 text-gray-700 focus:outline-none" />
+                    </div>
+
+                    <!-- Quantity -->
+                    <div class="mb-6 flex justify-between">
+                        <label class="block text-[18px] font-medium text-gray-700 mb-2">Quantity</label>
+                        <div class="flex items-center">
+                            <button id="decreaseQty"
+                                class="w-8 h-8 flex items-center justify-center bg-[#55A7DA] border border-gray-300 rounded hover:bg-gray-100 text-[#fff] text-[18px] font-bold">−</button>
+                            <input id="qtyInput" type="text" value="1"
+                                class="w-12 text-center shadow-md rounded py-1 text-[#000000] focus:outline-none"
+                                readonly>
+                            <button id="increaseQty"
+                                class="w-8 h-8 flex items-center justify-center bg-[#55A7DA] border border-gray-300 rounded hover:bg-gray-100 text-[#fff] text-[18px] font-bold">+</button>
+                        </div>
+                    </div>
+
+
+
+                    <!-- Add Fabric Image -->
+                    <div class="mb-4">
+                        <label class="block text-[18px] font-medium text-gray-700 mb-2">Add Fabric Image</label>
+                        <div id="fabricUploadContainer" class="relative">
+                            <!-- Drop Zone -->
+                            <div id="fabricDropZone"
+                                class="fabric-drop-zone w-full shadow-md rounded-lg py-10 flex flex-col items-center justify-center text-gray-400 hover:border-[#55A7DA] hover:text-[#55A7DA] cursor-pointer relative transition-all">
+                                <i
+                                    class="fas fa-plus text-[20px] mb-5 bg-[#fff] text-[#000000] !p-[15px] !w-[47px] !h-[45px] rounded-full shadow-xl"></i>
+                                <p class="text-[18px]">Drag & Drop Fabric Image Here</p>
+                                <input type="file" id="fabricFileInput" multiple accept="image/*"
+                                    class="absolute inset-0 opacity-0 cursor-pointer" />
+                            </div>
+
+                            <!-- Preview Grid (replaces Drop Zone) -->
+                            <div id="fabricImagePreview" class="hidden grid grid-cols-5 gap-4 mt-4"></div>
+                        </div>
+                    </div>
+                    <a href="##" class="font-['Lato']">
+                        <div
+                            class="border border-[#EEEEEE] border-2 hover:border-[#55A7DA] rounded-full w-full mt-10 mb-5">
+                            <p class="text-center p-3 font-[500]">+ Add New Member</p>
+                        </div>
+                    </a>
+                    <a href="##" class="mt-5 mb-5 font-['Lato']">
+                        <div
+                            class="border border-[#EEEEEE] border-2 hover:border-[#55A7DA] rounded-full w-full mt-5 mb-5">
+                            <p class="text-center p-3 font-[500]">+ Add New Member</p>
+                        </div>
+                    </a>
+
+
+                    <!-- Save Button -->
+                    <div class="flex justify-center pt-8">
+                        <button
+                            class="bg-[#55A7DA] text-white px-8 py-2 rounded-full shadow-xl text-[18px] hover:bg-gray-500 transition font-['InriaSerif']">
+                            Save & Continue
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        feather.replace();
+
+        // Select Item Type
+        const typeCards = document.querySelectorAll('.type-card');
+        typeCards.forEach(card => {
+            card.addEventListener('click', () => {
+                typeCards.forEach(c => {
+                    c.classList.remove('border-sky-500');
+                    const check = c.querySelector('.check-icon');
+                    if (check) check.remove();
+                });
+                card.classList.add('border-sky-500');
+                const check = document.createElement('div');
+                check.classList.add('absolute', 'top-2', 'right-2', 'text-sky-500', 'check-icon');
+                check.innerHTML = feather.icons['check-circle'].toSvg({ width: 18, height: 18 });
+                card.appendChild(check);
+            });
+        });
+
+        // Quantity Buttons
+        const qtyInput = document.getElementById('qtyInput');
+        document.getElementById('increaseQty').addEventListener('click', () => {
+            qtyInput.value = parseInt(qtyInput.value) + 1;
+        });
+        document.getElementById('decreaseQty').addEventListener('click', () => {
+            if (parseInt(qtyInput.value) > 1) qtyInput.value = parseInt(qtyInput.value) - 1;
+        });
+
+        // Image Upload + Preview
+        const fileInput = document.getElementById('fileInput');
+        const imagePreview = document.getElementById('imagePreview');
+
+        fileInput.addEventListener('change', (e) => {
+            const files = e.target.files;
+            for (let file of files) {
+                const reader = new FileReader();
+                reader.onload = function (event) {
+                    const div = document.createElement('div');
+                    div.classList.add('relative');
+                    div.innerHTML = `
+            <img src="${event.target.result}" class="w-full h-32 object-cover rounded-lg shadow">
+            <button class="absolute top-1 right-1 bg-red-500 text-white rounded-full w-5 h-5 text-xs flex items-center justify-center delete-img">&times;</button>
+          `;
+                    imagePreview.appendChild(div);
+                    div.querySelector('.delete-img').addEventListener('click', () => div.remove());
+                }
+                reader.readAsDataURL(file);
+            }
+            fileInput.value = '';
+        });
+    </script>
+
+
+    <script>
+        feather.replace();
+
+        // ✅ Stitch For Selection — now uses Font Awesome instead of Feather
+        document.querySelectorAll('.gender-option').forEach(card => {
+            card.addEventListener('click', () => {
+                // Remove existing check icons from all cards
+                document.querySelectorAll('.gender-option .check-icon').forEach(c => c.remove());
+
+                // Create new Font Awesome check icon
+                const check = document.createElement('div');
+                check.classList.add('absolute', 'top-2', 'right-2', 'text-[#55A7DA]', 'check-icon');
+                check.innerHTML = `<i class="fa-solid fa-circle-check text-[#55A7DA] text-lg"></i>`;
+
+                // Append it to the clicked card
+                card.classList.add('relative');
+                card.appendChild(check);
+            });
+        });
+
+        // ✅ Select Item Type Selection
+        document.querySelectorAll('.type-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.type-card .check-icon').forEach(c => c.remove());
+                const check = document.createElement('div');
+                check.classList.add('absolute', 'top-2', 'right-2', 'text-[#55A7DA]', 'check-icon');
+                check.innerHTML = `<i class="fa-solid fa-circle-check text-[#55A7DA] text-lg"></i>`;
+                card.classList.add('relative');
+                card.appendChild(check);
+            });
+        });
+
+        const fabricDropZone = document.getElementById('fabricDropZone');
+        const fabricFileInput = document.getElementById('fabricFileInput');
+        const fabricImagePreview = document.getElementById('fabricImagePreview');
+
+        let fabricImages = [];
+
+        // Function to render images + add-more button
+        const renderFabricImages = () => {
+            fabricImagePreview.innerHTML = '';
+
+            // Show existing images
+            fabricImages.forEach((src, index) => {
+                const div = document.createElement('div');
+                div.classList.add('relative');
+                div.innerHTML = `
+        <img src="${src}" class="w-full h-32 object-cover rounded-lg shadow">
+        <button class="absolute top-1 right-1 bg-red-500 text-white rounded-full w-5 h-5 text-xs flex items-center justify-center fabric-delete-img">&times;</button>
+      `;
+                fabricImagePreview.appendChild(div);
+
+                // Delete handler
+                div.querySelector('.fabric-delete-img').addEventListener('click', () => {
+                    fabricImages.splice(index, 1);
+                    updateFabricView();
+                });
+            });
+
+            // If fewer than 5, add “Add More” card
+            if (fabricImages.length < 5) {
+                const addMoreDiv = document.createElement('div');
+                addMoreDiv.classList.add(
+                    'flex', 'flex-col', 'items-center', 'justify-center', 'border', 'border-dashed',
+                    'border-gray-300', 'rounded-lg', 'h-32', 'cursor-pointer', 'hover:border-[#55A7DA]', 'hover:text-[#55A7DA]', 'transition'
+                );
+                addMoreDiv.innerHTML = `
+        <i class="fas fa-plus text-[18px] mb-1"></i>
+        <p class="text-sm">Add More</p>
+      `;
+                addMoreDiv.addEventListener('click', () => fabricFileInput.click());
+                fabricImagePreview.appendChild(addMoreDiv);
+            }
+        };
+
+        // Function to update view (toggle drop zone or preview)
+        const updateFabricView = () => {
+            if (fabricImages.length > 0) {
+                fabricDropZone.classList.add('hidden');
+                fabricImagePreview.classList.remove('hidden');
+                renderFabricImages();
+            } else {
+                fabricImagePreview.classList.add('hidden');
+                fabricDropZone.classList.remove('hidden');
+            }
+        };
+
+        // Handle file uploads
+        const handleFabricUpload = (files) => {
+            const remainingSlots = 5 - fabricImages.length;
+            const validFiles = [...files].slice(0, remainingSlots);
+
+            validFiles.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    fabricImages.push(e.target.result);
+                    updateFabricView();
+                };
+                reader.readAsDataURL(file);
+            });
+        };
+
+        // Input change
+        fabricFileInput.addEventListener('change', (e) => {
+            handleFabricUpload(e.target.files);
+            fabricFileInput.value = ''; // reset input
+        });
+
+        // Drag & Drop events
+        fabricDropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fabricDropZone.classList.add('border-[#55A7DA]', 'bg-gray-50');
+        });
+        fabricDropZone.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            fabricDropZone.classList.remove('border-[#55A7DA]', 'bg-gray-50');
+        });
+        fabricDropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fabricDropZone.classList.remove('border-[#55A7DA]', 'bg-gray-50');
+            handleFabricUpload(e.dataTransfer.files);
+        });
+        // Item Selection (No Blue Border/Background)
+        const itemCards = document.querySelectorAll('.item-card');
+
+        itemCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const check = card.querySelector('.check-icon');
+
+                if (check) {
+                    // Remove check icon if already selected
+                    check.remove();
+                } else {
+                    // Add check icon (without changing border or background)
+                    const icon = document.createElement('div');
+                    icon.classList.add('absolute', 'top-2', 'right-2', 'text-[#55A7DA]', 'check-icon');
+                    icon.innerHTML = `<i class="fa-solid fa-circle-check text-[#55A7DA] text-lg"></i>`;
+                    card.classList.add('relative');
+                    card.appendChild(icon);
+                }
+            });
+        });
+
+
+    </script>
+    <script>
+        feather.replace();
+        const menuBtn = document.getElementById('menuBtn');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+
+        menuBtn.addEventListener('click', () => {
+            sidebar.classList.remove('-translate-x-full');
+            overlay.classList.remove('hidden');
+        });
+
+        overlay.addEventListener('click', () => {
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        });
+
+        function toggleDropdown(id, chevronId) {
+            const dropdown = document.getElementById(id);
+            const chevron = document.getElementById(chevronId);
+            dropdown.classList.toggle('hidden');
+            chevron.classList.toggle('rotate-180');
+        }
+    </script>
+</body>
+
+</html>

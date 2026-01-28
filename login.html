@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tailor's Pro Login</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body class="flex items-center justify-center min-h-screen font-[Lato]">
+  <div class="flex flex-col lg:flex-row overflow-hidden">
+    <!-- Left Side (Image / Needle) -->
+    <div class="hidden lg:flex w-1/2 items-center justify-center">
+      <img src="images/login-img.png" alt="Needle" class="object-contain" />
+    </div>
+
+    <!-- Right Side (Form) -->
+    <div class="w-full lg:w-1/2 flex flex-col items-center justify-center p-10">
+      <!-- Logo -->
+      <div class="mb-[5rem] text-center">
+        <img src="images/tailor'spro-logo.png" alt="Tailor's Pro" class="mx-auto" />
+      </div>
+
+      <!-- Step 1: Enter Mobile Number -->
+      <div id="step1" class="w-full max-w-sm">
+        <label class="block text-[16px] font-[600] text-[#000000] mb-[3rem] text-center">Enter Mobile Number</label>
+        <!-- <div class="flex gap-2 justify-between">
+          <select class="bg-white rounded-md shadow px-2 py-2 text-gray-700 focus:outline-none">
+            <option>+91</option>
+            <option>+1</option>
+            <option>+44</option>
+          </select>
+          <input type="text" id="phone" placeholder="Phone Number*"
+            class="rounded-md shadow flex-1 px-3 py-2 focus:outline-none" />
+        </div> -->
+
+        <div class="w-full">
+          <label class="block text-lg mb-3 font-[InriaSerif]">Phone Number</label>
+          <div class="flex w-full items-center gap-2">
+            <div class="relative lg:w-3/12 w-4/12">
+              <select class="shadow-md rounded-lg p-3 font-['Lato'] text-[#55A7DA] font-bold appearance-none w-full">
+                <option>+91</option>
+                <option>+1</option>
+                <option>+44</option>
+              </select>
+              <i class="fa fa-caret-down text-[#55A7DA] absolute right-3 top-4 pointer-events-none"></i>
+            </div>
+            <div class="lg:w-10/12  w-8/12">
+              <input type="text" placeholder="+00 0000 00000" id="phone"
+                class="flex-1 font-['Lato'] shadow-md w-full rounded-lg p-3 text-gray-700 focus:outline-none" />
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-center mt-10">
+          <button onclick="goToStep2()"
+            class="mt-4 w-full max-w-[150px] bg-[#55A7DA] text-white py-2 rounded hover:bg-sky-600 text-center">Login</button>
+        </div>
+      </div>
+
+      <!-- Step 2: OTP Verification -->
+      <div id="step2" class="w-full max-w-sm hidden text-center">
+        <h2 class="text-lg font-semibold mb-6">Enter OTP</h2>
+
+        <!-- OTP Boxes -->
+        <div class="flex justify-center gap-3 mb-3" id="otp-inputs">
+          <input type="text" maxlength="1"
+            class="otp w-10 h-10 text-center border-b-2 border-gray-400 focus:outline-none focus:border-sky-500 text-lg" />
+          <input type="text" maxlength="1"
+            class="otp w-10 h-10 text-center border-b-2 border-gray-400 focus:outline-none focus:border-sky-500 text-lg" />
+          <input type="text" maxlength="1"
+            class="otp w-10 h-10 text-center border-b-2 border-gray-400 focus:outline-none focus:border-sky-500 text-lg" />
+          <input type="text" maxlength="1"
+            class="otp w-10 h-10 text-center border-b-2 border-gray-400 focus:outline-none focus:border-sky-500 text-lg" />
+        </div>
+
+        <!-- Info Text -->
+        <p class="text-sm text-gray-500 mb-6">
+          OTP has been sent on <span class="font-medium">+91 00000 00000</span>
+        </p>
+
+        <!-- Submit Button -->
+        <button onclick="verifyOTP()"
+          class="mt-4 w-full max-w-[100px] bg-sky-500 text-white py-2 rounded hover:bg-sky-600">
+          Submit
+        </button>
+
+        <!-- Resend Link -->
+        <p class="mt-4 text-sm text-gray-600">
+          Didn't Get OTP Yet?
+          <a href="#" class="text-sky-600 font-medium hover:underline">Resend Now</a>
+        </p>
+      </div>
+
+      <!-- Step 3: PIN Verification -->
+      <div id="step3" class="w-full max-w-sm hidden text-center">
+        <h2 class="text-lg font-semibold mb-6">Enter PIN</h2>
+
+        <!-- PIN Boxes -->
+        <div class="flex justify-center gap-3 mb-3" id="pin-inputs">
+          <input type="password" maxlength="1"
+            class="pin w-10 h-10 text-center border-b-2 border-gray-400 focus:outline-none focus:border-sky-500 text-lg" />
+          <input type="password" maxlength="1"
+            class="pin w-10 h-10 text-center border-b-2 border-gray-400 focus:outline-none focus:border-sky-500 text-lg" />
+          <input type="password" maxlength="1"
+            class="pin w-10 h-10 text-center border-b-2 border-gray-400 focus:outline-none focus:border-sky-500 text-lg" />
+          <input type="password" maxlength="1"
+            class="pin w-10 h-10 text-center border-b-2 border-gray-400 focus:outline-none focus:border-sky-500 text-lg" />
+        </div>
+
+        <!-- Forget PIN Link -->
+        <p class="text-sm text-gray-500 mb-6">
+          <a href="#" class="text-gray-600 hover:text-sky-600">Forget PIN?</a>
+        </p>
+
+        <!-- Submit Button -->
+        <a href="dashboard.html">
+          <button onclick="submitPIN()"
+            class="mt-2 w-full max-w-[100px] bg-sky-500 text-white py-2 rounded hover:bg-sky-600">
+            Submit
+          </button>
+        </a>
+      </div>
+
+      <!-- Bottom Icons -->
+      <div class="flex items-center gap-5 mt-10 mb-10 opacity-80">
+        <img id="icon1" src="images/cut.png" class="bg-white w-16 h-16 p-3 rounded-full shadow-xl opacity-100" />
+        <img id="icon2" src="images/nedle.png" class="bg-white w-16 h-16 p-3 rounded-full shadow-xl opacity-40" />
+        <img id="icon3" src="images/embroiddery.png" class="bg-white w-16 h-16 p-3 rounded-full shadow-xl opacity-40" />
+      </div>
+
+      <div class="flex text-center pt-5">
+        <p class="text-[16px]"><a class="font-semibold underline">Login</a> As A Worker</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Reset all inputs on page refresh
+    window.onload = function () {
+      document.querySelectorAll("input").forEach(input => input.value = "");
+    };
+
+    function highlightStep(step) {
+      document.getElementById("icon1").classList.add("opacity-40");
+      document.getElementById("icon2").classList.add("opacity-40");
+      document.getElementById("icon3").classList.add("opacity-40");
+
+      if (step === 1) document.getElementById("icon1").classList.remove("opacity-40");
+      if (step === 2) document.getElementById("icon2").classList.remove("opacity-40");
+      if (step === 3) document.getElementById("icon3").classList.remove("opacity-40");
+    }
+
+    function goToStep2() {
+      let phone = document.getElementById("phone").value;
+      if (phone.trim() === "") {
+        alert("Please enter your mobile number");
+        return;
+      }
+      document.getElementById("step1").classList.add("hidden");
+      document.getElementById("step2").classList.remove("hidden");
+      highlightStep(2);
+      document.querySelector(".otp").focus();
+    }
+
+    function verifyOTP() {
+      let otpInputs = document.querySelectorAll(".otp");
+      let otp = "";
+      otpInputs.forEach(i => otp += i.value);
+      if (otp.trim().length < 4) {
+        alert("Please enter the full verification code");
+        return;
+      }
+      document.getElementById("step2").classList.add("hidden");
+      document.getElementById("step3").classList.remove("hidden");
+      highlightStep(3);
+    }
+
+    function finalSubmit() {
+      let email = document.getElementById("email").value;
+      let pass = document.getElementById("password").value;
+      if (email.trim() === "" || pass.trim() === "") {
+        alert("Please fill in all fields");
+        return;
+      }
+      alert("Form submitted successfully!");
+    }
+
+    // OTP auto-focus
+    document.addEventListener("input", function (e) {
+      if (e.target.classList.contains("otp") && e.target.value.length === 1) {
+        let next = e.target.nextElementSibling;
+        if (next && next.classList.contains("otp")) {
+          next.focus();
+        }
+      }
+    });
+  </script>
+  <script>
+    function verifyOTP() {
+      let otpInputs = document.querySelectorAll(".otp");
+      let otp = "";
+      otpInputs.forEach(i => otp += i.value);
+      if (otp.trim().length < 4) {
+        alert("Please enter the full verification code");
+        return;
+      }
+      document.getElementById("step2").classList.add("hidden");
+      document.getElementById("step3").classList.remove("hidden");
+      highlightStep(3);
+      document.querySelector(".pin").focus();
+    }
+
+    function submitPIN() {
+      let pinInputs = document.querySelectorAll(".pin");
+      let pin = "";
+      pinInputs.forEach(i => pin += i.value);
+      if (pin.trim().length < 4) {
+        alert("Please enter your 4-digit PIN");
+        return;
+      }
+      alert("PIN Submitted Successfully!");
+    }
+
+    // Auto-focus for PIN
+    document.addEventListener("input", function (e) {
+      if (e.target.classList.contains("pin") && e.target.value.length === 1) {
+        let next = e.target.nextElementSibling;
+        if (next && next.classList.contains("pin")) {
+          next.focus();
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>

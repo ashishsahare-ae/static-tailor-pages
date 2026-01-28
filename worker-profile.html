@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tailor's Pro Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body class="flex flex-col md:flex-row relative font-[Lato] min-h-screen">
+
+    <!-- Overlay -->
+    <div id="overlay" class="fixed inset-0 bg-opacity-50 hidden z-40 md:hidden"></div>
+
+    <!-- Sidebar -->
+    <div id="sidebar"
+        class="bg-[#55A7DA] w-64 min-h-screen p-5 text-[#FFFFFF] fixed md:relative md:translate-x-0 -translate-x-full transition-transform duration-300 ease-in-out z-50 flex-shrink-0">
+        <div class="flex items-center justify-center mb-10 mt-10">
+            <img src="images/logo-main.png" class="w-full max-w-[130px] object-contain" alt="Logo" />
+        </div>
+
+        <nav class="space-y-2 pt-5">
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-3 font-semibold">
+                <span class="absolute left-0 top-0 h-full w-1 bg-white"></span>
+                <i data-feather="grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <!-- Orders -->
+            <div class="relative">
+                <button onclick="toggleDropdown('ordersDropdown','ordersChevron')"
+                    class="pl-5 flex items-center space-x-2 p-3 w-full text-left text-white/60 hover:text-white relative group">
+                    <span
+                        class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                    <i data-feather="shopping-cart"></i>
+                    <span>All Orders</span>
+                    <i class="fa fa-caret-down ml-auto transition-transform" id="ordersChevron"></i>
+                </button>
+                <div id="ordersDropdown" class="ml-8 mt-1 hidden space-y-1">
+                    <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Pending Orders</a>
+                    <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Completed Orders</a>
+                    <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Cancelled Orders</a>
+                </div>
+            </div>
+
+            <!-- Gallery -->
+            <div class="relative">
+                <button onclick="toggleDropdown('galleryDropdown','galleryChevron')"
+                    class="pl-5 flex items-center space-x-2 p-3 w-full text-left text-white/60 hover:text-white relative group">
+                    <span
+                        class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                    <i data-feather="image"></i>
+                    <span>My Gallery</span>
+                    <i class="fa fa-caret-down ml-auto transition-transform" id="galleryChevron"></i>
+                </button>
+                <div id="galleryDropdown" class="ml-8 mt-1 hidden space-y-1">
+                    <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Photos</a>
+                    <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Videos</a>
+                    <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Documents</a>
+                </div>
+            </div>
+
+            <!-- Other Links -->
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-3 text-white/60 hover:text-white group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i data-feather="users"></i>
+                <span>My Workers</span>
+            </a>
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-3 text-white/60 hover:text-white group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i class="fa-solid fa-wallet text-[20px]"></i>
+                <span>My Wallet</span>
+            </a>
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-3 text-white/60 hover:text-white group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i data-feather="home"></i>
+                <span>Stores</span>
+            </a>
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-3 text-white/60 hover:text-white group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i data-feather="settings"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 ml-0 p-4 sm:p-6 bg-white transition-all duration-300 ease-in-out overflow-hidden">
+
+        <!-- Header -->
+        <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+            <div class="flex items-center space-x-3">
+                <button id="menuBtn"
+                    class="md:hidden p-2 bg-[#55A7DA] text-[#FFFFFF] rounded-lg focus:ring focoutline-none">
+                    <i data-feather="menu"></i>
+                </button>
+                <div class="flex items-center gap-3 sm:gap-6">
+                    <img src="images/tailor.png" alt="Tailor" class="w-12 h-12 sm:w-auto object-contain" />
+                    <h1 class="text-[16px] sm:text-[18px] font-400 font-['InriaSerif']">The Tailor Shop</h1>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 sm:gap-3 lg:justify-end justify-start">
+
+                <button
+                    class="p-3 bg-[#55A7DA] text-[#FFFFFF] rounded-lg hover:bg-gray-600 shadow-sm transition duration-200">
+                    <i data-feather="log-out" class="w-5 h-5"></i>
+                </button>
+                <button
+                    class="p-3 bg-[#55A7DA] text-[#FFFFFF] rounded-lg hover:bg-gray-600 shadow-sm transition duration-200">
+                    <i data-feather="log-out" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="max-w-6xl mx-auto lg:p-5 p-0">
+            <!-- TITLE -->
+            <h1 class="text-2xl text-center mb-12 font-[InriaSerif]">Profile Details</h1>
+
+            <!-- FORM -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-10 mb-10 mt-5">
+
+                <!-- PHONE -->
+                <div class="w-full">
+                    <label class="block text-lg mb-3 font-[InriaSerif]">Phone Number</label>
+                    <div class="flex w-full items-center gap-2">
+                        <div class="relative lg:w-2/12 w-4/12">
+                            <select
+                                class="shadow-md rounded-lg p-3 font-['Lato'] text-[#55A7DA] font-bold appearance-none w-full">
+                                <option>+91</option>
+                                <option>+1</option>
+                                <option>+44</option>
+                            </select>
+                            <i class="fa fa-caret-down text-[#55A7DA] absolute right-3 top-4 pointer-events-none"></i>
+                        </div>
+                        <div class="lg:w-10/12  w-8/12">
+                            <input type="text" placeholder="+00 0000 00000"
+                                class="flex-1 font-['Lato'] shadow-md w-full rounded-lg p-3 text-gray-700 focus:outline-none" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NAME -->
+                <div class="w-full">
+                    <label class="block text-lg mb-3 font-[InriaSerif]">Your Name</label>
+                    <div class="flex items-center bg-white shadow-md rounded-md p-3">
+                        <input type="text" placeholder="Nick Smith"
+                            class="border-none outline-none w-full text-gray-400 text-[16px]">
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ORDERS -->
+            <div class="flex justify-between items-center mb-5">
+                <h3 class="text-xl font-[InriaSerif]">Recently Completed Orders</h3>
+                <a href="#" class="text-blue-500 text-[16px]">View All</a>
+            </div>
+
+            <!-- ORDER LIST -->
+            <div class="space-y-4">
+                <div
+                    class="flex flex-wrap justify-between pl-10 pr-10 items-center bg-white shadow-md rounded-md p-4 text-[16px]">
+                    <div>Order ID:#0945DT123</div>
+                    <div>Nick Smith</div>
+                    <div class="font-bold">Completed</div>
+                    <div class="text-blue-500 text-right">18/09/2025</div>
+                </div>
+
+                <div
+                    class="flex flex-wrap justify-between pl-10 pr-10 items-center bg-white shadow-md rounded-md p-4 text-[16px]">
+                    <div>Order ID:#0945DT123</div>
+                    <div>Nick Smith</div>
+                    <div class="font-bold">Completed</div>
+                    <div class="text-blue-500 text-right">18/09/2025</div>
+                </div>
+
+                <div
+                    class="flex flex-wrap justify-between pl-10 pr-10 items-center bg-white shadow-md rounded-md p-4 text-[16px]">
+                    <div>Order ID:#0945DT123</div>
+                    <div>Nick Smith</div>
+                    <div class="font-bold">Completed</div>
+                    <div class="text-blue-500 text-right">18/09/2025</div>
+                </div>
+
+                <div
+                    class="flex flex-wrap justify-between pl-10 pr-10 items-center bg-white shadow-md rounded-md p-4 text-[16px]">
+                    <div>Order ID:#0945DT123</div>
+                    <div>Nick Smith</div>
+                    <div class="font-bold">Completed</div>
+                    <div class="text-blue-500 text-right">18/09/2025</div>
+                </div>
+            </div>
+
+        </div>
+
+        <script>
+            const orders = [
+                { id: "#0945DT123", name: "Nick Smith", status: "Pending", date: "18/09/2025", type: "all" },
+                { id: "#0945DT222", name: "Nick Smith", status: "Pending", date: "18/09/2025", type: "today" },
+                { id: "#0945DT333", name: "Nick Smith", status: "Pending", date: "18/09/2025", type: "progress" },
+                { id: "#0945DT444", name: "Nick Smith", status: "Pending", date: "18/09/2025", type: "all" },
+                { id: "#0945DT555", name: "Nick Smith", status: "Pending", date: "18/09/2025", type: "all" }
+            ];
+
+            const container = document.getElementById('ordersContainer');
+            const searchInput = document.getElementById('searchInput');
+            const tabButtons = document.querySelectorAll('.tabBtn');
+
+            let activeTab = 'all';
+
+            const orderCard = (order) => `
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg px-4 py-3 shadow-sm bg-white">
+
+          <div class="text-[15px] sm:text-[16px] font-medium sm:w-1/4">
+              Order ID: ${order.id}
+          </div>
+
+          <div class="text-[15px] sm:text-[16px] sm:text-center sm:w-1/4">
+              ${order.name}
+          </div>
+
+          <div class="text-[15px] sm:text-[16px] font-semibold text-gray-700 sm:text-center sm:w-1/4">
+              ${order.status}
+          </div>
+
+          <div class="flex items-center justify-center sm:w-1/4">
+              <span class="text-[15px] sm:text-[16px] text-red-500 font-semibold">
+                  ${order.date}
+              </span>
+
+            
+          </div>
+          <div class="bg-[#55A7DA] w-8 h-8 rounded-full flex justify-center items-center ml-3 shrink-0">
+                  <i class="fa-solid fa-angle-down text-white"></i>
+              </div>
+           </div>
+          `;
+
+            function renderOrders() {
+                container.innerHTML = '';
+                const filtered = orders.filter(o =>
+                    (activeTab === 'all' || o.type === activeTab) &&
+                    o.id.toLowerCase().includes(searchInput.value.toLowerCase())
+                );
+
+                filtered.forEach(order => {
+                    container.innerHTML += orderCard(order);
+                });
+            }
+
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabButtons.forEach(b => b.classList.remove('text-white', 'bg-[#55A7DA]', 'font-semibold', 'rounded-t-[15px]'));
+                    btn.classList.add('text-white', 'bg-[#55A7DA]', 'font-semibold', 'rounded-t-[15px]');
+                    activeTab = btn.dataset.tab;
+                    renderOrders();
+                });
+            });
+
+            searchInput.addEventListener('input', renderOrders);
+            renderOrders();
+        </script>
+
+        <script>
+            feather.replace();
+            const menuBtn = document.getElementById('menuBtn');
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+
+            menuBtn.addEventListener('click', () => {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            });
+
+            overlay.addEventListener('click', () => {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            });
+
+            function toggleDropdown(id, chevronId) {
+                const dropdown = document.getElementById(id);
+                const chevron = document.getElementById(chevronId);
+                dropdown.classList.toggle('hidden');
+                chevron.classList.toggle('rotate-180');
+            }
+        </script>
+
+        <script>
+            const deleteBtn = document.getElementById("deleteIconBtn");
+            const deleteModal = document.getElementById("deleteModal");
+            const cancelDelete = document.getElementById("cancelDelete");
+            const confirmDelete = document.getElementById("confirmDelete");
+            const closeModal = document.getElementById("closeModal"); // FIXED NAME
+
+            // Open modal
+            deleteBtn.addEventListener("click", () => {
+                deleteModal.classList.remove("hidden");
+            });
+
+            // Close on Cancel
+            cancelDelete.addEventListener("click", () => {
+                deleteModal.classList.add("hidden");
+            });
+
+            // Close on Cross Icon
+            closeModal.addEventListener("click", () => {
+                deleteModal.classList.add("hidden");
+            });
+
+            // Close when clicking outside the modal
+            window.addEventListener("click", (event) => {
+                if (event.target === deleteModal) {
+                    deleteModal.classList.add("hidden");
+                }
+            });
+
+            // Confirm Delete
+            confirmDelete.addEventListener("click", () => {
+                alert("Worker Deleted Successfully!");
+                deleteModal.classList.add("hidden");
+            });
+
+        </script>
+    </div>
+</body>
+
+</html>

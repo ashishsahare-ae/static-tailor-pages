@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tailor's Pro Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body class="flex flex-col md:flex-row relative font-[Lato] min-h-screen">
+
+    <!-- Overlay -->
+    <div id="overlay" class="fixed inset-0 bg-opacity-50 hidden z-40 md:hidden"></div>
+
+    <!-- Sidebar -->
+    <div id="sidebar"
+        class="bg-[#55A7DA] w-64 min-h-screen p-5 text-white fixed md:relative md:translate-x-0 -translate-x-full transition-transform duration-300 ease-in-out z-50 flex-shrink-0">
+        <div class="flex items-center justify-center mb-10 mt-10">
+            <img src="images/logo-main.png" class="w-full max-w-[130px] object-contain" alt="Logo" />
+        </div>
+
+        <nav class="space-y-2 pt-5">
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-3 font-semibold">
+                <span class="absolute left-0 top-0 h-full w-1 bg-white"></span>
+                <i data-feather="grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <!-- Orders -->
+            <div class="relative">
+                <button onclick="toggleDropdown('ordersDropdown','ordersChevron')"
+                    class="pl-5 flex items-center space-x-2 p-3 w-full text-left text-white/60 hover:text-white relative group">
+                    <span
+                        class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                    <i data-feather="shopping-cart"></i>
+                    <span>All Orders</span>
+                    <i class="fa fa-caret-down ml-auto transition-transform" id="ordersChevron"></i>
+                </button>
+                <div id="ordersDropdown" class="ml-8 mt-1 hidden space-y-1">
+                    <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Pending Orders</a>
+                    <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Completed Orders</a>
+                    <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Cancelled Orders</a>
+                </div>
+            </div>
+
+            <!-- Gallery -->
+            <div class="relative">
+                <button onclick="toggleDropdown('galleryDropdown','galleryChevron')"
+                    class="pl-5 flex items-center space-x-2 p-3 w-full text-left text-white/60 hover:text-white relative group">
+                    <span
+                        class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                    <i data-feather="image"></i>
+                    <span>My Gallery</span>
+                    <i class="fa fa-caret-down ml-auto transition-transform" id="galleryChevron"></i>
+                </button>
+                <div id="galleryDropdown" class="ml-8 mt-1 hidden space-y-1">
+                    <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Photos</a>
+                    <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Videos</a>
+                    <a href="#" class="block px-2 py-1 text-[18px] text-white/60 hover:text-white">Documents</a>
+                </div>
+            </div>
+
+            <!-- Other Links -->
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-3 text-white/60 hover:text-white group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i data-feather="users"></i>
+                <span>My Workers</span>
+            </a>
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-3 text-white/60 hover:text-white group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i class="fa-solid fa-wallet text-[20px]"></i>
+                <span>My Wallet</span>
+            </a>
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-3 text-white/60 hover:text-white group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i data-feather="home"></i>
+                <span>Stores</span>
+            </a>
+            <a href="#" class="pl-5 flex items-center space-x-3 relative p-3 text-white/60 hover:text-white group">
+                <span
+                    class="absolute left-0 top-0 h-full w-1 bg-white scale-y-0 group-hover:scale-y-100 transition-transform"></span>
+                <i data-feather="settings"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 ml-0 p-4 sm:p-6 bg-white transition-all duration-300 ease-in-out overflow-hidden">
+
+        <!-- Header -->
+        <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+            <div class="flex items-center space-x-3">
+                <button id="menuBtn"
+                    class="md:hidden p-2 bg-[#55A7DA] text-white rounded-lg focus:ring focus:ring-blue-300">
+                    <i data-feather="menu"></i>
+                </button>
+                <div class="flex items-center gap-3 sm:gap-6">
+                    <img src="images/tailor.png" alt="Tailor" class="w-12 h-12 sm:w-auto object-contain" />
+                    <h1 class="lg:text-[20px] text-[18px]  font-400 font-['InriaSerif']">The Tailor Shop</h1>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3 sm:gap-3 lg:justify-end justify-start">
+                <button
+                    class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-[#fff] shadow-md rounded-lg  hover:bg-[#55A7DA] hover:text-white transition duration-200">
+                    <i data-feather="file-text" class="w-5 h-5"></i><span>Create Order</span>
+                </button>
+                <button
+                    class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-[#fff] shadow-md rounded-lg  hover:bg-[#55A7DA] hover:text-white transition duration-200">
+                    <i data-feather="user-plus" class="w-5 h-5"></i><span>Create Customer</span>
+                </button>
+                <button
+                    class="flex items-center space-x-2 px-3 sm:px-4 py-2 bg-[#fff] shadow-md rounded-lg  hover:bg-[#55A7DA] hover:text-white transition duration-200">
+                    <i data-feather="shopping-bag" class="w-5 h-5"></i><span>Add New Store</span>
+                </button>
+                <button
+                    class="p-3 bg-[#55A7DA] text-white rounded-lg hover:bg-gray-600 shadow-sm transition duration-200">
+                    <i data-feather="log-out" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto py-8 px-4">
+            <h2 class="text-center text-[20px] font-semibold mb-6 font-['InriaSerif']">My Profile</h2>
+            <!-- Top cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                <div class="bg-white rounded-xl p-4 flex items-center justify-between shadow cursor-pointer">
+                    <div class="flex gap-3 items-center">
+                        <img src="images/received.png" class="w-10">
+                        <span class="font-medium">My Orders</span>
+                    </div>
+                    <i
+                        class="fa-solid fa-chevron-right text-gray-400 bg-white px-2 py-2 shadow-md rounded-full !w-full !max-w-[32px]"></i>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 flex items-center justify-between shadow cursor-pointer">
+                    <div class="flex gap-3 items-center">
+                        <img src="images/youth.png" class="w-10">
+                        <span class="font-medium">My Workers</span>
+                    </div>
+                    <i
+                        class="fa-solid fa-chevron-right text-gray-400 bg-white px-2 py-2 shadow-md rounded-full !w-full !max-w-[32px]"></i>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 flex items-center justify-between shadow cursor-pointer">
+                    <div class="flex gap-3 items-center">
+                        <img src="images/wallet.png" class="w-10">
+                        <span class="font-medium">My Wallet</span>
+                    </div>
+                    <i
+                        class="fa-solid fa-chevron-right text-gray-400 bg-white px-2 py-2 shadow-md rounded-full !w-full !max-w-[32px]"></i>
+                </div>
+            </div>
+
+            <!-- PERSONAL DETAILS -->
+            <section id="personalSection" class="bg-white rounded-xl px-7 pb-5 pt-5 mb-6 shadow relative">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-medium">Personal Details</h3>
+                    <div class="flex items-center gap-3">
+                        <button id="personalEditBtn" class="text-gray-600 hover:text-gray-800">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="personalView" class="grid sm:grid-cols-2 gap-4">
+                    <div class="flex gap-3 items-center bg-[#FBFBFB] rounded-md py-3 px-3">
+                        <i class="fa-solid fa-user text-[#191919]"></i>
+                        <span data-key="name">John Doe</span>
+                    </div>
+
+                    <div class="flex gap-3 items-center bg-[#FBFBFB] rounded-md py-3 px-3">
+                        <i class="fa-solid fa-phone text-[#191919]"></i>
+                        <span data-key="phone">+91 00000 12345</span>
+                    </div>
+
+                    <div class="flex gap-3 items-center bg-[#FBFBFB] rounded-md py-3 px-3 sm:col-span-2">
+                        <i class="fa-solid fa-envelope text-[#191919]"></i>
+                        <span data-key="email">yourgmail@gmail.com</span>
+                    </div>
+                </div>
+
+                <!-- Inline edit form (hidden by default) -->
+                <div id="personalEdit" class="hidden grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-gray-600 text-[16px]">Name</label>
+                        <input type="text" data-key="name" class="mt-1 w-full rounded-md border px-3 py-2"
+                            value="John Doe">
+                    </div>
+
+                    <div>
+                        <label class="text-gray-600 text-[16px]">Phone</label>
+                        <input type="text" data-key="phone" class="mt-1 w-full rounded-md border px-3 py-2"
+                            value="+91 00000 12345">
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="text-gray-600 text-[16px]">Email</label>
+                        <input type="email" data-key="email" class="mt-1 w-full rounded-md border px-3 py-2"
+                            value="yourgmail@gmail.com">
+                    </div>
+
+                    <div class="sm:col-span-2 flex gap-3 justify-end mt-1">
+                        <button id="personalCancel" class="px-4 py-2 rounded-md border">Cancel</button>
+                        <button id="personalSave" class="px-4 py-2 rounded-md bg-[#55A7DA] text-white">Save</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BANK DETAILS - ACCORDION -->
+            <section class="bg-white rounded-xl shadow mb-6">
+
+                <!-- Accordion Header -->
+                <button id="bankAccordionBtn" class="w-full flex justify-between items-center p-5">
+                    <h3 class="font-medium">Bank Details</h3>
+                    <i id="bankAccordionIcon" class="fa fa-caret-down text-[#434343] transition-transform"></i>
+                </button>
+
+                <!-- Accordion Body -->
+                <div id="bankAccordionBody" class="hidden px-7 pb-5">
+
+                    <!-- VIEW MODE -->
+                    <div id="bankView" class="grid sm:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <p class="text-[#191919] text-[16px] mb-1">Bank Name</p>
+                            <div class="bg-[#FBFBFB] rounded-md py-3 px-3" data-key="bankName">Your Bank Name</div>
+                        </div>
+
+                        <div>
+                            <p class="text-[#191919] text-[16px] mb-1">Account Holder</p>
+                            <div class="bg-[#FBFBFB] rounded-md py-3 px-3" data-key="holder">Holder Name</div>
+                        </div>
+
+                        <div>
+                            <p class="text-[#191919] text-[16px] mb-1">Account Number</p>
+                            <div class="bg-[#FBFBFB] rounded-md py-3 px-3" data-key="acct">xxxxxxxxxxxxxxxx</div>
+                        </div>
+
+                        <div>
+                            <p class="text-[#191919] text-[16px] mb-1">IFSC Code</p>
+                            <div class="bg-[#FBFBFB] rounded-md py-3 px-3" data-key="ifsc">SBIN0032277</div>
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <p class="text-[#191919] text-[16px] mb-1">UPI ID</p>
+                            <div class="bg-[#FBFBFB] rounded-md py-3 px-3" data-key="upi">yourupi@bankname</div>
+                        </div>
+                    </div>
+
+                    <!-- EDIT BUTTON -->
+                    <button id="bankEditBtn" class="text-gray-600 hover:text-gray-800 mb-3 flex gap-1 items-center">
+                        <i class="fa-solid fa-pen"></i> Edit
+                    </button>
+
+                    <!-- EDIT MODE -->
+                    <div id="bankEdit" class="hidden grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-gray-600 text-[16px]">Bank Name</label>
+                            <input class="mt-1 w-full rounded-md border px-3 py-2" data-key="bankName"
+                                value="Your Bank Name">
+                        </div>
+
+                        <div>
+                            <label class="text-gray-600 text-[16px]">Account Holder</label>
+                            <input class="mt-1 w-full rounded-md border px-3 py-2" data-key="holder"
+                                value="Holder Name">
+                        </div>
+
+                        <div>
+                            <label class="text-gray-600 text-[16px]">Account Number</label>
+                            <input class="mt-1 w-full rounded-md border px-3 py-2" data-key="acct"
+                                value="xxxxxxxxxxxxxxxx">
+                        </div>
+
+                        <div>
+                            <label class="text-gray-600 text-[16px]">IFSC Code</label>
+                            <input class="mt-1 w-full rounded-md border px-3 py-2" data-key="ifsc" value="SBIN0032277">
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label class="text-gray-600 text-[16px]">UPI ID</label>
+                            <input class="mt-1 w-full rounded-md border px-3 py-2" data-key="upi"
+                                value="yourupi@bankname">
+                        </div>
+
+                        <div class="sm:col-span-2 flex gap-3 justify-end mt-1">
+                            <button id="bankCancel" class="px-4 py-2 rounded-md border">Cancel</button>
+                            <button id="bankSave" class="px-4 py-2 rounded-md bg-[#55A7DA] text-white">Save</button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- QR Display + Upload Row -->
+            <section class="bg-white rounded-xl p-1 mb-3 shadow">
+                <div class="flex flex-col items-center">
+                    <div id="qrPreviewWrap" class="bg-white w-full rounded-md p-4 flex flex-col items-center">
+                        <img id="qrPreview" src="images/qr.png" alt="QR" class="w-36">
+                        <p class="text-[#191919] text-[16px] mt-2">Attached QR</p>
+
+                        <!-- Upload controls (always visible, but nicer during bank edit) -->
+                        <div class="mt-3 flex gap-2 items-center">
+                            <label
+                                class="cursor-pointer inline-flex items-center gap-2 px-3 py-1.5 border rounded-md bg-white text-gray-700 hover:bg-gray-50">
+                                <i class="fa-solid fa-upload"></i>
+                                <span class="text-[16px]">Upload QR</span>
+                                <input id="qrFileInput" type="file" accept="image/*" class="hidden">
+                            </label>
+
+                            <button id="removeQrBtn"
+                                class="px-3 py-1.5 border rounded-md text-gray-600 hover:bg-gray-50">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GST toggle -->
+            <div class="flex items-center justify-between mb-5 mt-5">
+                <p class="font-medium">Do you want GST included in your bills?</p>
+
+                <div class="flex items-center gap-3">
+                    <div class="relative inline-block w-12 h-6">
+                        <input id="gstToggle" type="checkbox" class="sr-only">
+                        <div id="gstBg" class="w-12 h-6 rounded-full bg-gray-300"></div>
+                        <div id="gstKnob" class="absolute left-0 top-0.5 w-5 h-5 bg-white rounded-full knob shadow-sm">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GST block (collapsible & editable inline) -->
+            <section id="gstBlock" class="bg-white rounded-xl p-5 shadow mt-5 hidden">
+                <div class="grid gap-4">
+                    <p class="text-[#191919] text-[16px]">GST Number</p>
+                    <div class="flex gap-3 items-center bg-[#FBFBFB] rounded-md py-3 px-3" data-key="gstNumber">
+                        00123456789</div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-[#191919] text-[16px]">GST Percentages (%)</p>
+                        <div class="flex gap-3 items-center bg-[#FBFBFB] rounded-md py-3 px-3" data-key="gstPercent">18%
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="text-[#191919] text-[16px]">Business Name</p>
+                        <div class="flex gap-3 items-center bg-[#FBFBFB] rounded-md py-3 px-3" data-key="businessName">
+                            xxxxxxxxxxxxxxxx</div>
+                    </div>
+                </div>
+                <!-- GST inline edit controls -->
+                <div class="sm:col-span-2 flex gap-3 justify-end mt-1">
+                    <button id="gstEditBtn" class="px-3 py-2 rounded-md border">Edit</button>
+                    <button id="gstSaveBtn" class="px-3 py-2 rounded-md bg-[#55A7DA] text-white hidden">Save</button>
+                    <button id="gstCancelBtn" class="px-3 py-2 rounded-md border hidden">Cancel</button>
+                </div>
+
+
+                <!-- GST edit form (hidden) -->
+                <div id="gstEditForm" class="hidden grid sm:grid-cols-2 gap-4 mt-3">
+                    <div>
+                        <label class="text-gray-600 text-[16px]">GST Number</label>
+                        <input class="mt-1 w-full rounded-md border px-3 py-2" data-key="gstNumber" value="00123456789">
+                    </div>
+
+                    <div>
+                        <label class="text-gray-600 text-[16px]">GST Percentages (%)</label>
+                        <input class="mt-1 w-full rounded-md border px-3 py-2" data-key="gstPercent" value="18%">
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="text-gray-600 text-[16px]">Business Name</label>
+                        <input class="mt-1 w-full rounded-md border px-3 py-2" data-key="businessName"
+                            value="xxxxxxxxxxxxxxxx">
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Transactions -->
+            <div class="mt-6">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="font-medium">Your Transactions</h3>
+                    <a href="#" class="text-blue-500 text-sm font-medium">View All</a>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Transaction Item -->
+                    <div class="bg-white rounded-lg py-4 px-4 flex justify-between items-center shadow-sm">
+                        <span class="font-medium">Order ID:#0945DT123</span>
+                        <span class="text-gray-600">The Tailor Shop</span>
+                        <span class="text-red-500 font-semibold">₹30.00</span>
+                        <span class="text-gray-500 text-sm">01 Oct, 11:45 AM</span>
+                    </div>
+
+                    <!-- Transaction Item -->
+                    <div class="bg-white rounded-lg py-4 px-4 flex justify-between items-center shadow-sm">
+                        <span class="font-medium">Order ID:#0945DT123</span>
+                        <span class="text-gray-600">The Tailor Shop</span>
+                        <span class="text-red-500 font-semibold">₹30.00</span>
+                        <span class="text-gray-500 text-sm">01 Oct, 11:45 AM</span>
+                    </div>
+
+                    <!-- Transaction Item -->
+                    <div class="bg-white rounded-lg py-4 px-4 flex justify-between items-center shadow-sm">
+                        <span class="font-medium">Order ID:#0945DT123</span>
+                        <span class="text-gray-600">The Tailor Shop</span>
+                        <span class="text-red-500 font-semibold">₹30.00</span>
+                        <span class="text-gray-500 text-sm">01 Oct, 11:45 AM</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script>
+        document.getElementById("bankAccordionBtn").addEventListener("click", () => {
+            const body = document.getElementById("bankAccordionBody");
+            const icon = document.getElementById("bankAccordionIcon");
+            body.classList.toggle("hidden");
+            icon.classList.toggle("rotate-180");
+        });
+
+        // Open Edit Mode
+        document.getElementById("bankEditBtn").addEventListener("click", () => {
+            document.getElementById("bankView").classList.add("hidden");
+            document.getElementById("bankEdit").classList.remove("hidden");
+        });
+
+        // Cancel Edit
+        document.getElementById("bankCancel").addEventListener("click", () => {
+            document.getElementById("bankEdit").classList.add("hidden");
+            document.getElementById("bankView").classList.remove("hidden");
+        });
+
+        // Save Edit
+        document.getElementById("bankSave").addEventListener("click", () => {
+            document.querySelectorAll("#bankEdit input").forEach(input => {
+                const key = input.getAttribute("data-key");
+                document.querySelector(`#bankView [data-key="${key}"]`).innerText = input.value;
+            });
+
+            document.getElementById("bankEdit").classList.add("hidden");
+            document.getElementById("bankView").classList.remove("hidden");
+        });
+    </script>
+
+    <!-- SCRIPT: inline-edit behavior -->
+    <script>
+        // Helper: switch view/edit blocks
+        function switchSection(sectionId, toEdit) {
+            const sec = document.getElementById(sectionId);
+            const view = sec.querySelector('#' + sectionId.replace('Section', '') + 'View');
+            const edit = sec.querySelector('#' + sectionId.replace('Section', '') + 'Edit');
+            if (!view || !edit) return;
+            if (toEdit) {
+                view.classList.add('hidden');
+                edit.classList.remove('hidden');
+            } else {
+                view.classList.remove('hidden');
+                edit.classList.add('hidden');
+            }
+        }
+
+        // PERSONAL
+        const personalEditBtn = document.getElementById('personalEditBtn');
+        const personalCancel = document.getElementById('personalCancel');
+        const personalSave = document.getElementById('personalSave');
+        personalEditBtn.addEventListener('click', () => switchSection('personalSection', true));
+        personalCancel.addEventListener('click', () => switchSection('personalSection', false));
+        personalSave.addEventListener('click', () => {
+            // take inputs and apply to spans in view
+            const editWrap = document.querySelector('#personalEdit');
+            const inputs = editWrap.querySelectorAll('[data-key]');
+            inputs.forEach(inp => {
+                const key = inp.getAttribute('data-key');
+                const val = inp.value;
+                // find corresponding span in view
+                const viewSpan = document.querySelector('#personalView [data-key="' + key + '"]');
+                if (viewSpan) viewSpan.textContent = val;
+            });
+            switchSection('personalSection', false);
+        });
+
+        // BANK
+        const bankEditBtn = document.getElementById('bankEditBtn');
+        const bankCancel = document.getElementById('bankCancel');
+        const bankSave = document.getElementById('bankSave');
+        bankEditBtn.addEventListener('click', () => switchSection('bankSection', true));
+        bankCancel.addEventListener('click', () => switchSection('bankSection', false));
+        bankSave.addEventListener('click', () => {
+            const editWrap = document.querySelector('#bankEdit');
+            const inputs = editWrap.querySelectorAll('[data-key]');
+            inputs.forEach(inp => {
+                const key = inp.getAttribute('data-key');
+                const val = inp.value;
+                const viewDiv = document.querySelector('#bankView [data-key="' + key + '"]');
+                if (viewDiv) viewDiv.textContent = val;
+            });
+            switchSection('bankSection', false);
+        });
+
+        // QR upload & preview
+        const qrFileInput = document.getElementById('qrFileInput');
+        const qrPreview = document.getElementById('qrPreview');
+        const removeQrBtn = document.getElementById('removeQrBtn');
+
+        qrFileInput.addEventListener('change', (e) => {
+            const f = e.target.files[0];
+            if (!f) return;
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                qrPreview.src = ev.target.result;
+            }
+            reader.readAsDataURL(f);
+        });
+
+        removeQrBtn.addEventListener('click', () => {
+            // reset to default sample QR
+            qrPreview.src = "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=sample";
+            qrFileInput.value = "";
+        });
+
+        // GST toggle logic
+        const gstToggle = document.getElementById('gstToggle');
+        const gstBg = document.getElementById('gstBg');
+        const gstKnob = document.getElementById('gstKnob');
+        const gstBlock = document.getElementById('gstBlock');
+        const gstEditBtn = document.getElementById('gstEditBtn');
+        const gstEditForm = document.getElementById('gstEditForm');
+        const gstSaveBtn = document.getElementById('gstSaveBtn');
+        const gstCancelBtn = document.getElementById('gstCancelBtn');
+
+        function setGstOn(on) {
+            if (on) {
+                gstBg.classList.remove('bg-gray-300');
+                gstBg.classList.add('bg-[#55A7DA]');
+                gstKnob.style.transform = 'translateX(20px)';
+                gstBlock.classList.remove('hidden');
+                gstToggle.checked = true;
+            } else {
+                gstBg.classList.remove('bg-[#55A7DA]');
+                gstBg.classList.add('bg-gray-300');
+                gstKnob.style.transform = 'translateX(0)';
+                gstBlock.classList.add('hidden');
+                gstToggle.checked = false;
+            }
+        }
+
+        // initial state: off (same as screenshot)
+        setGstOn(false);
+
+        // click on the wrapper toggles
+        document.getElementById('gstBg').parentElement.addEventListener('click', () => {
+            setGstOn(!gstToggle.checked);
+        });
+
+        // GST edit flow
+        gstEditBtn.addEventListener('click', () => {
+            gstEditForm.classList.remove('hidden');
+            gstEditBtn.classList.add('hidden');
+            gstSaveBtn.classList.remove('hidden');
+            gstCancelBtn.classList.remove('hidden');
+            // copy current view values into inputs
+            const inputs = gstEditForm.querySelectorAll('[data-key]');
+            inputs.forEach(inp => {
+                const key = inp.getAttribute('data-key');
+                const viewDiv = document.querySelector('#gstBlock [data-key="' + key + '"]');
+                if (viewDiv) inp.value = viewDiv.textContent.trim();
+            });
+        });
+
+        gstCancelBtn.addEventListener('click', () => {
+            gstEditForm.classList.add('hidden');
+            gstEditBtn.classList.remove('hidden');
+            gstSaveBtn.classList.add('hidden');
+            gstCancelBtn.classList.add('hidden');
+        });
+
+        gstSaveBtn.addEventListener('click', () => {
+            const inputs = gstEditForm.querySelectorAll('[data-key]');
+            inputs.forEach(inp => {
+                const key = inp.getAttribute('data-key');
+                const val = inp.value;
+                const viewDiv = document.querySelector('#gstBlock [data-key="' + key + '"]');
+                if (viewDiv) viewDiv.textContent = val;
+            });
+            gstEditForm.classList.add('hidden');
+            gstEditBtn.classList.remove('hidden');
+            gstSaveBtn.classList.add('hidden');
+            gstCancelBtn.classList.add('hidden');
+        });
+
+        // small enhancement: pressing Enter on edit inputs saves (personal & bank)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                // if personal edit visible -> save
+                if (!document.getElementById('personalEdit').classList.contains('hidden')) {
+                    personalSave.click();
+                } else if (!document.getElementById('bankEdit').classList.contains('hidden')) {
+                    bankSave.click();
+                } else if (!gstEditForm.classList.contains('hidden')) {
+                    gstSaveBtn.click();
+                }
+            }
+        });
+
+        // Optional: localStorage persistence (comment/uncomment to enable)
+        // Save current state to localStorage on page unload
+        const enableLocalStorage = true;
+        if (enableLocalStorage) {
+            window.addEventListener('beforeunload', () => {
+                const state = {};
+                // personal
+                document.querySelectorAll('#personalView [data-key]').forEach(el => state[el.getAttribute('data-key')] = el.textContent.trim());
+                // bank
+                document.querySelectorAll('#bankView [data-key]').forEach(el => state[el.getAttribute('data-key')] = el.textContent.trim());
+                // gst
+                document.querySelectorAll('#gstBlock [data-key]').forEach(el => state[el.getAttribute('data-key')] = el.textContent.trim());
+                // gst on/off
+                state.gstOn = gstToggle.checked;
+                // qr image (if custom)
+                if (qrFileInput.files[0]) {
+                    // attempt to store as data URL (may be large) — safe for small images
+                    // Note: some browsers limit localStorage size; for production use IndexedDB.
+                    const reader = new FileReader();
+                    // synchronous-ish write not possible here, so skip file persistence to localStorage to keep it simple.
+                }
+                localStorage.setItem('profileState', JSON.stringify(state));
+            });
+
+            // load if present
+            window.addEventListener('load', () => {
+                try {
+                    const saved = JSON.parse(localStorage.getItem('profileState') || '{}');
+                    if (saved) {
+                        Object.keys(saved).forEach(k => {
+                            if (k === 'gstOn') setGstOn(!!saved.gstOn);
+                            else {
+                                const el = document.querySelector('[data-key="' + k + '"]');
+                                if (el) el.textContent = saved[k];
+                            }
+                        });
+                    }
+                } catch (e) { /* ignore */ }
+            });
+        }
+
+    </script>
+    <script>
+        feather.replace();
+        function increaseQty(el) {
+            const input = el.parentElement.querySelector('input');
+            input.value = parseInt(input.value) + 1;
+        }
+
+        function decreaseQty(el) {
+            const input = el.parentElement.querySelector('input');
+            if (parseInt(input.value) > 1) {
+                input.value = parseInt(input.value) - 1;
+            }
+        }
+
+        const updateSummary = () => {
+            const products = document.querySelectorAll('[data-customer]');
+            const tableBody = document.getElementById('orderTable');
+            tableBody.innerHTML = '';
+            let total = 0, index = 1;
+
+            products.forEach(customer => {
+                const cards = customer.querySelectorAll('.shadow-md.rounded-md.p-3');
+                cards.forEach(card => {
+                    const item = card.querySelector('p.font-medium').innerText;
+                    const qty = parseInt(card.querySelector('.quantity').innerText);
+                    const price = parseInt(card.querySelector('.price').value);
+                    const subtotal = qty * price;
+                    total += subtotal;
+
+                    tableBody.innerHTML += `
+            <tr>
+              <td>${index++}</td>
+              <td>${item}</td>
+              <td>${qty}</td>
+              <td>₹${subtotal}</td>
+            </tr>`;
+                });
+            });
+
+            document.getElementById('totalAmount').innerText = '₹' + total;
+            const extra = parseInt(document.getElementById('extraCharges').value) || 0;
+            const discount = parseInt(document.getElementById('discount').value) || 0;
+            document.getElementById('finalPay').innerText = '₹' + (total + extra - discount);
+        };
+
+        document.addEventListener('input', e => {
+            if (e.target.classList.contains('price') || e.target.id === 'extraCharges' || e.target.id === 'discount')
+                updateSummary();
+        });
+
+        document.addEventListener('click', e => {
+            if (e.target.closest('.plus-btn')) {
+                const qtyElem = e.target.closest('.plus-btn').parentElement.querySelector('.quantity');
+                qtyElem.innerText = parseInt(qtyElem.innerText) + 1;
+                updateSummary();
+            }
+            if (e.target.closest('.minus-btn')) {
+                const qtyElem = e.target.closest('.minus-btn').parentElement.querySelector('.quantity');
+                qtyElem.innerText = Math.max(1, parseInt(qtyElem.innerText) - 1);
+                updateSummary();
+            }
+        });
+
+        // Image upload
+        const fabricDropZone = document.getElementById('fabricDropZone');
+        const fabricFileInput = document.getElementById('fabricFileInput');
+        const fabricImagePreview = document.getElementById('fabricImagePreview');
+
+        let fabricImages = [];
+
+        // Function to render images + add-more button
+        const renderFabricImages = () => {
+            fabricImagePreview.innerHTML = '';
+
+            // Show existing images
+            fabricImages.forEach((src, index) => {
+                const div = document.createElement('div');
+                div.classList.add('relative');
+                div.innerHTML = `
+        <img src="${src}" class="w-full h-32 object-cover rounded-lg shadow">
+        <button class="absolute top-1 right-1 bg-red-500 text-white rounded-full w-5 h-5 text-[16px] flex items-center justify-center fabric-delete-img">&times;</button>
+      `;
+                fabricImagePreview.appendChild(div);
+
+                // Delete handler
+                div.querySelector('.fabric-delete-img').addEventListener('click', () => {
+                    fabricImages.splice(index, 1);
+                    updateFabricView();
+                });
+            });
+
+            // If fewer than 5, add “Add More” card
+            if (fabricImages.length < 5) {
+                const addMoreDiv = document.createElement('div');
+                addMoreDiv.classList.add(
+                    'flex', 'flex-col', 'items-center', 'justify-center', 'border', 'border-dashed',
+                    'border-gray-300', 'rounded-lg', 'h-32', 'cursor-pointer', 'hover:border-[#55A7DA]', 'hover:text-[#55A7DA]', 'transition'
+                );
+                addMoreDiv.innerHTML = `
+        <i class="fas fa-plus text-[18px] mb-1"></i>
+        <p class="text-[16px]">Add More</p>
+      `;
+                addMoreDiv.addEventListener('click', () => fabricFileInput.click());
+                fabricImagePreview.appendChild(addMoreDiv);
+            }
+        };
+
+        // Function to update view (toggle drop zone or preview)
+        const updateFabricView = () => {
+            if (fabricImages.length > 0) {
+                fabricDropZone.classList.add('hidden');
+                fabricImagePreview.classList.remove('hidden');
+                renderFabricImages();
+            } else {
+                fabricImagePreview.classList.add('hidden');
+                fabricDropZone.classList.remove('hidden');
+            }
+        };
+
+        // Handle file uploads
+        const handleFabricUpload = (files) => {
+            const remainingSlots = 5 - fabricImages.length;
+            const validFiles = [...files].slice(0, remainingSlots);
+
+            validFiles.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    fabricImages.push(e.target.result);
+                    updateFabricView();
+                };
+                reader.readAsDataURL(file);
+            });
+        };
+
+        // Input change
+        fabricFileInput.addEventListener('change', (e) => {
+            handleFabricUpload(e.target.files);
+            fabricFileInput.value = ''; // reset input
+        });
+
+        // Drag & Drop events
+        fabricDropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fabricDropZone.classList.add('border-[#55A7DA]', 'bg-gray-50');
+        });
+        fabricDropZone.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            fabricDropZone.classList.remove('border-[#55A7DA]', 'bg-gray-50');
+        });
+        fabricDropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fabricDropZone.classList.remove('border-[#55A7DA]', 'bg-gray-50');
+            handleFabricUpload(e.dataTransfer.files);
+        });
+
+        updateSummary();
+    </script>
+
+    <script>
+        feather.replace();
+        const menuBtn = document.getElementById('menuBtn');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+
+        menuBtn.addEventListener('click', () => {
+            sidebar.classList.remove('-translate-x-full');
+            overlay.classList.remove('hidden');
+        });
+
+        overlay.addEventListener('click', () => {
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        });
+
+        function toggleDropdown(id, chevronId) {
+            const dropdown = document.getElementById(id);
+            const chevron = document.getElementById(chevronId);
+            dropdown.classList.toggle('hidden');
+            chevron.classList.toggle('rotate-180');
+        }
+    </script>
+</body>
+
+</html>
